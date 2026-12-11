@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSC KU-GARDEN · 우리의 경험이 모여 함께 성장하는 정원</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream-bg: #fbf6ea;
+      --cream-card: #fffdf7;
+      --cream-soft: #f3ead6;
+      --sage-main: #5d8a66;
+      --sage-dark: #3f6648;
+      --sage-light: #e6f0e6;
+      --amber-gold: #d99b26;
+      --amber-soft: #fdf2d6;
+      --wood-dark: #5b432c;
+      --wood-mid: #856342;
+      --wood-light: #d7b892;
+      --soil-dark: #6c4d32;
+      --soil-light: #8c6644;
+      --text-main: #3b2f23;
+      --text-muted: #75624e;
+      --danger: #c85a32;
+      --danger-soft: #fbeae4;
+      --success: #3c7a52;
+      --border: #e4d5b7;
+      --shadow: 0 8px 24px rgba(91, 67, 44, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(217, 155, 38, 0.12) 0, transparent 28%),
+        radial-gradient(circle at 88% 18%, rgba(93, 138, 102, 0.12) 0, transparent 32%),
+        radial-gradient(circle at 50% 95%, rgba(215, 184, 146, 0.18) 0, transparent 40%);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 64px;
+    }
+
+    .hand {
+      font-family: 'Gaegu', 'Noto Sans KR', cursive, sans-serif;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header.top-bar {
+      background: var(--cream-card);
+      border: 2px solid var(--wood-light);
+      border-radius: 24px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 720px) {
+      header.top-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 26px;
+      }
+    }
+
+    .brand-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-soft);
+      color: var(--wood-dark);
+      border: 1.5px solid #ecc97d;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border: 1px solid #b7d3bc;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    h1.site-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 720px) {
+      h1.site-title {
+        font-size: 2.05rem;
+      }
+    }
+
+    .site-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.14s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: var(--sage-main);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--sage-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--sage-dark);
+    }
+
+    .btn-gold {
+      background: var(--amber-gold);
+      color: #fff;
+      box-shadow: 0 3px 0 #a87414;
+    }
+
+    .btn-gold:hover {
+      background: #c5891b;
+    }
+
+    .btn-soft {
+      background: var(--cream-soft);
+      color: var(--wood-dark);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-soft:hover {
+      background: #eadec4;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #e7b5a4;
+    }
+
+    .btn-danger:hover {
+      background: #f5d6cb;
+    }
+
+    /* Tiger Keeper Banner + My Flowers Counter */
+    .keeper-strip {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .keeper-strip {
+        grid-template-columns: 1.85fr 1fr;
+      }
+    }
+
+    .tiger-banner {
+      background: linear-gradient(135deg, #fff9e8 0%, #f6ebd1 100%);
+      border: 2px solid #e3be77;
+      border-radius: 22px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .tiger-avatar {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 16px;
+      background: #ffdf9e;
+      border: 2px solid var(--amber-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .tiger-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--wood-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tiger-msg {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .my-flowers-card {
+      background: var(--cream-card);
+      border: 2px solid #b8d3bd;
+      border-radius: 22px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .my-flowers-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .my-flowers-value {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .my-flowers-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Section Headings */
+    .section-header {
+      margin-top: 24px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 10 Program Gardens Grid */
+    .gardens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .gardens-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .garden-tab {
+      background: var(--cream-card);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 4px 12px rgba(91, 67, 44, 0.05);
+    }
+
+    .garden-tab.active {
+      background: var(--sage-light);
+      border-color: var(--sage-main);
+      box-shadow: 0 4px 0 var(--sage-main);
+    }
+
+    .garden-icon {
+      font-size: 1.25rem;
+    }
+
+    .garden-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      line-height: 1.3;
+    }
+
+    .garden-count {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Seed Filter Bar */
+    .seed-filter-bar {
+      margin-top: 16px;
+      background: var(--cream-card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .seed-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seed-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--cream-soft);
+      color: var(--wood-dark);
+      border: 1px solid var(--border);
+    }
+
+    .seed-chip.active {
+      background: var(--amber-gold);
+      color: #fff;
+      border-color: var(--amber-gold);
+    }
+
+    /* Garden Plot Area */
+    .garden-plot-box {
+      margin-top: 14px;
+      background: linear-gradient(180deg, #eef6ea 0%, #e4efe0 100%);
+      border: 2.5px solid #a6c7ab;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .plot-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .plot-heading {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+    }
+
+    .soil-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .soil-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .soil-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .flower-card {
+      background: var(--cream-card);
+      border: 2px solid var(--wood-light);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 0 rgba(140, 102, 68, 0.16);
+    }
+
+    .flower-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .flower-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--amber-soft);
+      color: var(--wood-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .flower-author {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .flower-text {
+      font-size: 0.92rem;
+      color: var(--text-main);
+      background: #fdfaf2;
+      border: 1px dashed #dfcca9;
+      border-radius: 14px;
+      padding: 12px;
+      word-break: break-word;
+    }
+
+    .flower-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .water-btn {
+      background: #e4f2fb;
+      color: #25638f;
+      border: 1.5px solid #b5d8ef;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .water-btn:hover {
+      background: #cfe7f7;
+    }
+
+    .water-btn.watered {
+      background: #2f7da8;
+      color: #fff;
+      border-color: #2f7da8;
+    }
+
+    .empty-plot {
+      background: rgba(255, 253, 247, 0.85);
+      border: 2px dashed #99ba9e;
+      border-radius: 20px;
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Modal Backdrop & Dialog */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 47, 35, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--cream-card);
+      border: 2.5px solid var(--wood-light);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 18px 40px rgba(42, 30, 18, 0.25);
+    }
+
+    .modal-card.wide {
+      max-width: 780px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--cream-soft);
+      color: var(--wood-dark);
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--sage-main);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .seed-radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    @media (min-width: 520px) {
+      .seed-radio-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .seed-option {
+      border: 1.5px solid var(--border);
+      background: var(--cream-soft);
+      border-radius: 14px;
+      padding: 9px 8px;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .seed-option.selected {
+      background: var(--sage-light);
+      border-color: var(--sage-main);
+      color: var(--sage-dark);
+    }
+
+    /* 30-char Progress Bar */
+    .char-meter-wrap {
+      margin-top: 8px;
+    }
+
+    .char-meter-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #eadec6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--amber-gold);
+      transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .progress-fill.ready {
+      background: var(--sage-main);
+    }
+
+    .helper-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .alert-box {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .alert-warn {
+      background: var(--amber-soft);
+      color: var(--wood-dark);
+      border: 1px solid #e7c27d;
+    }
+
+    .alert-ok {
+      background: var(--sage-light);
+      color: var(--sage-dark);
+      border: 1px solid #b5d2ba;
+    }
+
+    .alert-err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #e6b4a3;
+    }
+
+    /* Admin Table */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .admin-stat-box {
+      background: var(--cream-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .admin-stat-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .admin-item {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (min-width: 640px) {
+      .admin-item {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="badge-row">
+          <span class="pill-badge">🌱 취업은 SSC</span>
+          <span class="status-pill" id="dbStatusBadge">☁️ Firestore 연결 확인 중...</span>
+          <span class="status-pill" id="authStatusBadge">✉️ 학교 메일 미인증</span>
+        </div>
+        <h1 class="site-title">SSC KU-GARDEN</h1>
+        <p class="site-subtitle">우리의 경험이 모여 함께 성장하는 정원</p>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn btn-soft" id="openAuthBtn" type="button">✉️ @korea.ac.kr 인증</button>
+        <button class="btn btn-primary" id="openPlantBtn" type="button">🌷 꽃 심기</button>
+        <button class="btn btn-gold" id="openAdminBtn" type="button">🛡️ 관리자</button>
+      </div>
+    </header>
+
+    <!-- Tiger Keeper Banner & My Flowers -->
+    <section class="keeper-strip" aria-label="정원지기 안내 및 내 정원 현황">
+      <div class="tiger-banner">
+        <div class="tiger-avatar" aria-hidden="true">🐯</div>
+        <div>
+          <div class="tiger-title">정원지기 호랑이 안내</div>
+          <p class="tiger-msg" id="tigerMessage">
+            어흥! SSC KU-GARDEN에 오신 걸 환영해요. 프로그램별 텃밭을 둘러보고, 30자 이상의 생생한 후기 씨앗을 심어 함께 정원을 가꾸어 보아요!
+          </p>
+        </div>
+      </div>
+
+      <div class="my-flowers-card">
+        <div class="my-flowers-label">내가 심은 꽃</div>
+        <div class="my-flowers-value" id="myFlowerCount">0송이</div>
+        <div class="my-flowers-sub" id="myFlowerSub">@korea.ac.kr 인증 후 남긴 꽃이 집계됩니다.</div>
+      </div>
+    </section>
+
+    <!-- 10 Program Gardens -->
+    <section aria-label="10개 커리어 프로그램 텃밭">
+      <div class="section-header">
+        <h2 class="section-title">🌿 프로그램별 텃밭 (총 10곳)</h2>
+      </div>
+      <div class="gardens-grid" id="gardensGrid"></div>
+    </section>
+
+    <!-- Seed Filter & Soil Plot -->
+    <section aria-label="꽃 밭 및 씨앗 필터">
+      <div class="seed-filter-bar">
+        <div class="seed-chips" id="seedFilterChips"></div>
+        <button class="btn btn-primary" id="openPlantFromPlotBtn" type="button">+ 이 텃밭에 꽃 심기</button>
+      </div>
+
+      <div class="garden-plot-box">
+        <div class="plot-top">
+          <div class="plot-heading" id="activeGardenHeading">텃밭 이름</div>
+          <div style="font-size:0.84rem; color:var(--text-muted); font-weight:700;" id="visibleFlowerSummary">0개의 꽃</div>
+        </div>
+        <div class="soil-grid" id="soilGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Modal 1: @korea.ac.kr School Email Verification -->
+  <div class="modal-backdrop" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="authModalTitle">✉️ @korea.ac.kr 학교 메일 인증</h3>
+        <button class="close-btn" type="button" data-close="authModal">✕</button>
+      </div>
+      <p class="helper-note" style="margin-bottom:12px;">
+        고려대학교 <strong>@korea.ac.kr</strong> 메일로 가입하고 인증 메일을 확인하면 후기(꽃)를 심을 수 있습니다.
+      </p>
+      <div id="authFeedback"></div>
+
+      <div id="loggedInPanel" style="display:none; margin-bottom:14px;">
+        <div class="alert-box alert-ok" id="currentUserInfo"></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-soft" type="button" id="resendVerifyBtn">인증 메일 다시 보내기</button>
+          <button class="btn btn-soft" type="button" id="refreshUserBtn">인증 완료 새로고침</button>
+          <button class="btn btn-danger" type="button" id="logoutBtn">로그아웃</button>
+        </div>
+      </div>
+
+      <form id="emailAuthForm">
+        <div class="form-group">
+          <label class="form-label" for="kuEmailInput">학교 이메일 (@korea.ac.kr)</label>
+          <input type="email" id="kuEmailInput" placeholder="example@korea.ac.kr" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="kuPasswordInput">비밀번호 (6자 이상)</label>
+          <input type="password" id="kuPasswordInput" placeholder="비밀번호를 입력하세요" minlength="6" required />
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button class="btn btn-primary" type="submit" id="signupVerifyBtn">가입 및 인증 메일 발송</button>
+          <button class="btn btn-soft" type="button" id="loginOnlyBtn">기존 계정 로그인</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Plant a Flower (Review Form with 30-char Minimum + Progress Bar) -->
+  <div class="modal-backdrop" id="plantModal" role="dialog" aria-modal="true" aria-labelledby="plantModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="plantModalTitle">🌷 정원에 후기 꽃 심기</h3>
+        <button class="close-btn" type="button" data-close="plantModal">✕</button>
+      </div>
+      <div id="plantFeedback"></div>
+
+      <form id="plantForm">
+        <div class="form-group">
+          <label class="form-label" for="plantGardenSelect">어떤 프로그램 텃밭에 심을까요?</label>
+          <select id="plantGardenSelect"></select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">씨앗 종류 선택</label>
+          <div class="seed-radio-grid" id="seedRadioGrid"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reviewTextarea">참여 후기 (최소 30자 이상)</label>
+          <textarea id="reviewTextarea" placeholder="프로그램에서 좋았던 점, 준비 팁, 인상 깊었던 활동 등을 30자 이상 적어주세요."></textarea>
+
+          <div class="char-meter-wrap">
+            <div class="char-meter-info">
+              <span id="charCountLabel">0 / 30자 (30자 더 필요해요)</span>
+              <span id="charPercentLabel">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="charProgressFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn btn-soft" type="button" data-close="plantModal">취소</button>
+          <button class="btn btn-primary" type="submit" id="submitFlowerBtn">꽃 심기 완료</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Admin Interface (PIN 2026 for test + Moderation) -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-card wide">
+      <div class="modal-head">
+        <h3 class="modal-title" id="adminModalTitle">🛡️ SSC KU-GARDEN 관리자 페이지</h3>
+        <button class="close-btn" type="button" data-close="adminModal">✕</button>
+      </div>
+
+      <div id="adminLockBox">
+        <div class="alert-box alert-warn">
+          관리자 모드에 진입하려면 PIN 코드를 입력하세요. (테스트 PIN: <strong>2026</strong>)
+        </div>
+        <form id="adminPinForm" style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="password" id="adminPinInput" placeholder="관리자 PIN 입력 (예: 2026)" style="max-width:240px;" required />
+          <button class="btn btn-gold" type="submit">관리자 열기</button>
+        </form>
+        <p class="helper-note" id="adminPinError" style="color:var(--danger); display:none;">PIN 코드가 일치하지 않습니다. (테스트 PIN: 2026)</p>
+      </div>
+
+      <div id="adminDashboard" style="display:none;">
+        <div class="admin-stats">
+          <div class="admin-stat-box">
+            <div class="helper-note" style="margin:0;">전체 심어진 꽃</div>
+            <div class="admin-stat-num" id="adminTotalFlowers">0</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="helper-note" style="margin:0;">누적 물 주기</div>
+            <div class="admin-stat-num" id="adminTotalWaters">0</div>
+          </div>
+          <div class="admin-stat-box">
+            <div class="helper-note" style="margin:0;">운영 텃밭 수</div>
+            <div class="admin-stat-num">10</div>
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-top:8px;">
+          <h4 class="section-title" style="font-size:1rem;">등록된 후기(꽃) 관리</h4>
+          <button class="btn btn-soft" type="button" id="lockAdminBtn">관리자 잠그기</button>
+        </div>
+        <div class="admin-list" id="adminFlowerList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (v10 Modular via ES Module) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      updateDoc,
+      increment,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBN6G7IX5anf3aI8hG0xPJ4Ra6dfFXvxcM",
+      authDomain: "ssc-ku-garden.firebaseapp.com",
+      projectId: "ssc-ku-garden",
+      storageBucket: "ssc-ku-garden.firebasestorage.app",
+      messagingSenderId: "536311976610",
+      appId: "1:536311976610:web:c5422ed65c2a2d08c0bdfb",
+      measurementId: "G-VD2FHEJEEN"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const GARDENS = [
+      { id: "resume-1on1", name: "1:1 자소서 컨설팅", icon: "📝" },
+      { id: "interview-1on1", name: "1:1 면접 코칭", icon: "🎤" },
+      { id: "job-1on1", name: "1:1 직무 탐색", icon: "🧭" },
+      { id: "career-1on1", name: "1:1 취업 전략", icon: "🌱" },
+      { id: "global-1on1", name: "해외·외국계 취업", icon: "🌏" },
+      { id: "gen-ai-edu", name: "생성형 AI 활용 교육", icon: "🤖" },
+      { id: "ki-campus-tour", name: "한국투자 캠퍼스투어", icon: "🏦" },
+      { id: "job-camp", name: "실전 취업 캠프", icon: "⛺" },
+      { id: "alumni-talk", name: "동문 현직자 멘토링", icon: "🤝" },
+      { id: "career-festival", name: "커리어 페스티벌", icon: "🎪" }
+    ];
+
+    const SEEDS = [
+      { id: "tulip", label: "🌷 튤립" },
+      { id: "sunflower", label: "🌻 해바라기" },
+      { id: "daisy", label: "🌼 데이지" },
+      { id: "clover", label: "🍀 네잎클로버" }
+    ];
+
+    const INITIAL_SAMPLE_FLOWERS = [
+      {
+        id: "sample-1",
+        gardenId: "resume-1on1",
+        seedId: "tulip",
+        authorEmail: "garden@korea.ac.kr",
+        content: "자소서 초안의 두괄식 구조와 경험 연결 포인트를 꼼꼼하게 짚어주셔서 방향이 확실히 잡혔어요!",
+        waters: 5,
+        createdAtLabel: "정원 샘플",
+        isSample: true
+      },
+      {
+        id: "sample-2",
+        gardenId: "ki-campus-tour",
+        seedId: "sunflower",
+        authorEmail: "campus@korea.ac.kr",
+        content: "금융권 현업 분위기를 가까이서 느끼고 실무자들이 어떤 역량을 중요하게 보는지 생생하게 들었습니다.",
+        waters: 8,
+        createdAtLabel: "정원 샘플",
+        isSample: true
+      },
+      {
+        id: "sample-3",
+        gardenId: "gen-ai-edu",
+        seedId: "daisy",
+        authorEmail: "ai-lab@korea.ac.kr",
+        content: "자료 조사와 요약, 포트폴리오 정리에 생성형 AI를 안전하고 효율적으로 활용하는 법을 실습해 좋았어요.",
+        waters: 4,
+        createdAtLabel: "정원 샘플",
+        isSample: true
+      }
+    ];
+
+    const LOCAL_STORAGE_KEY = "ssc_ku_garden_reviews_v1";
+    const WATERED_STORAGE_KEY = "ssc_ku_garden_watered_v1";
+    const ADMIN_PIN = "2026";
+
+    let state = {
+      activeGardenId: GARDENS[0].id,
+      activeSeedFilter: "all",
+      selectedSeedInForm: SEEDS[0].id,
+      reviews: [],
+      wateredIds: new Set(),
+      currentUser: null,
+      adminUnlocked: false,
+      firestoreConnected: false
+    };
+
+    function loadWateredIds() {
+      try {
+        const raw = localStorage.getItem(WATERED_STORAGE_KEY);
+        if (raw) {
+          state.wateredIds = new Set(JSON.parse(raw));
+        }
+      } catch (_) {}
+    }
+
+    function saveWateredIds() {
+      try {
+        localStorage.setItem(WATERED_STORAGE_KEY, JSON.stringify([...state.wateredIds]));
+      } catch (_) {}
+    }
+
+    function loadLocalFallback() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            state.reviews = parsed;
+            return;
+          }
+        }
+      } catch (_) {}
+      state.reviews = [...INITIAL_SAMPLE_FLOWERS];
+    }
+
+    function saveLocalFallback() {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.reviews));
+      } catch (_) {}
+    }
+
+    function getSeedMeta(seedId) {
+      return SEEDS.find((s) => s.id === seedId) || SEEDS[0];
+    }
+
+    function getGardenMeta(gardenId) {
+      return GARDENS.find((g) => g.id === gardenId) || GARDENS[0];
+    }
+
+    function maskEmail(email) {
+      if (!email) return "고려대 학우";
+      const [localPart, domain] = email.split("@");
+      if (!domain) return email;
+      const visible = localPart.slice(0, 2);
+      return `${visible}***@${domain}`;
+    }
+
+    function renderAll() {
+      renderStatusBadges();
+      renderMyFlowersCard();
+      renderGardensGrid();
+      renderSeedFilterChips();
+      renderSoilPlot();
+      if (state.adminUnlocked) {
+        renderAdminDashboard();
+      }
+    }
+
+    function renderStatusBadges() {
+      const dbBadge = document.getElementById("dbStatusBadge");
+      const authBadge = document.getElementById("authStatusBadge");
+
+      if (state.firestoreConnected) {
+        dbBadge.textContent = "☁️ Firestore 실시간 연결됨";
+      } else {
+        dbBadge.textContent = "🌿 정원 로컬/대기 모드";
+      }
+
+      if (state.currentUser) {
+        const verifiedText = state.currentUser.emailVerified ? "메일 인증 완료" : "메일 인증 필요";
+        authBadge.textContent = `✉️ ${maskEmail(state.currentUser.email)} (${verifiedText})`;
+      } else {
+        authBadge.textContent = "✉️ @korea.ac.kr 미인증";
+      }
+    }
+
+    function renderMyFlowersCard() {
+      const countEl = document.getElementById("myFlowerCount");
+      const subEl = document.getElementById("myFlowerSub");
+
+      if (!state.currentUser) {
+        countEl.textContent = "0송이";
+        subEl.textContent = "@korea.ac.kr 인증 후 남긴 꽃이 집계됩니다.";
+        return;
+      }
+
+      const mine = state.reviews.filter(
+        (r) => r.authorEmail && r.authorEmail.toLowerCase() === state.currentUser.email.toLowerCase()
+      );
+      countEl.textContent = `${mine.length}송이`;
+      subEl.textContent = state.currentUser.emailVerified
+        ? `${state.currentUser.email} 계정으로 심은 꽃`
+        : "메일함에서 인증 링크를 누른 뒤 새로고침해 주세요.";
+    }
+
+    function renderGardensGrid() {
+      const grid = document.getElementById("gardensGrid");
+      grid.innerHTML = "";
+
+      GARDENS.forEach((garden) => {
+        const count = state.reviews.filter((r) => r.gardenId === garden.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `garden-tab ${state.activeGardenId === garden.id ? "active" : ""}`;
+        btn.innerHTML = `
+          <span class="garden-icon">${garden.icon}</span>
+          <span class="garden-name">${garden.name}</span>
+          <span class="garden-count">꽃 ${count}송이</span>
+        `;
+        btn.addEventListener("click", () => {
+          state.activeGardenId = garden.id;
+          renderGardensGrid();
+          renderSoilPlot();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderSeedFilterChips() {
+      const wrap = document.getElementById("seedFilterChips");
+      wrap.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `seed-chip ${state.activeSeedFilter === "all" ? "active" : ""}`;
+      allBtn.textContent = "전체 씨앗";
+      allBtn.addEventListener("click", () => {
+        state.activeSeedFilter = "all";
+        renderSeedFilterChips();
+        renderSoilPlot();
+      });
+      wrap.appendChild(allBtn);
+
+      SEEDS.forEach((seed) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `seed-chip ${state.activeSeedFilter === seed.id ? "active" : ""}`;
+        btn.textContent = seed.label;
+        btn.addEventListener("click", () => {
+          state.activeSeedFilter = seed.id;
+          renderSeedFilterChips();
+          renderSoilPlot();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderSoilPlot() {
+      const garden = getGardenMeta(state.activeGardenId);
+      const heading = document.getElementById("activeGardenHeading");
+      const summary = document.getElementById("visibleFlowerSummary");
+      const soilGrid = document.getElementById("soilGrid");
+
+      heading.textContent = `${garden.icon} ${garden.name} 텃밭`;
+
+      const filtered = state.reviews.filter((item) => {
+        const matchGarden = item.gardenId === state.activeGardenId;
+        const matchSeed = state.activeSeedFilter === "all" || item.seedId === state.activeSeedFilter;
+        return matchGarden && matchSeed;
+      });
+
+      summary.textContent = `표시된 꽃 ${filtered.length}송이`;
+      soilGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        soilGrid.innerHTML = `
+          <div class="empty-plot" style="grid-column: 1 / -1;">
+            <p style="font-size:1.05rem; font-weight:700; color:var(--wood-dark); margin-bottom:6px;">
+              아직 이 조건에 핀 꽃이 없어요 🌱
+            </p>
+            <p style="font-size:0.88rem;">
+              첫 번째 후기 씨앗을 심어 <strong>${garden.name}</strong> 텃밭을 꽃으로 채워주세요!
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const seed = getSeedMeta(item.seedId);
+        const watered = state.wateredIds.has(item.id);
+        const card = document.createElement("article");
+        card.className = "flower-card";
+        card.innerHTML = `
+          <div>
+            <div class="flower-top">
+              <span class="flower-badge">${seed.label}</span>
+              <span class="flower-author">${maskEmail(item.authorEmail)}</span>
+            </div>
+            <p class="flower-text" style="margin-top:10px;">${escapeHtml(item.content)}</p>
+          </div>
+          <div class="flower-footer">
+            <span>${item.createdAtLabel || "방금 핌"}</span>
+            <button type="button" class="water-btn ${watered ? "watered" : ""}" data-water-id="${item.id}">
+              💧 물 주기 <span>${item.waters || 0}</span>
+            </button>
+          </div>
+        `;
+
+        card.querySelector("[data-water-id]").addEventListener("click", () => handleWaterFlower(item));
+        soilGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    async function handleWaterFlower(item) {
+      if (state.wateredIds.has(item.id)) return;
+      state.wateredIds.add(item.id);
+      saveWateredIds();
+
+      item.waters = (item.waters || 0) + 1;
+      renderSoilPlot();
+
+      if (state.firestoreConnected && !item.isSample) {
+        try {
+          await updateDoc(doc(db, "reviews", item.id), {
+            waters: increment(1)
+          });
+        } catch (err) {
+          console.warn("Firestore 물 주기 업데이트 실패:", err);
+        }
+      } else {
+        saveLocalFallback();
+      }
+    }
+
+    /* Modals */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+    });
+
+    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    /* Auth Logic (@korea.ac.kr) */
+    function updateAuthModalUI() {
+      const loggedInPanel = document.getElementById("loggedInPanel");
+      const currentUserInfo = document.getElementById("currentUserInfo");
+
+      if (state.currentUser) {
+        loggedInPanel.style.display = "block";
+        currentUserInfo.textContent = state.currentUser.emailVerified
+          ? `인증 완료된 계정: ${state.currentUser.email}`
+          : `계정(${state.currentUser.email})이 생성되었지만 아직 메일 인증 전입니다. 받은편지함(또는 스팸함)의 인증 링크를 클릭해 주세요.`;
+      } else {
+        loggedInPanel.style.display = "none";
+      }
+    }
+
+    function setAuthFeedback(type, message) {
+      const box = document.getElementById("authFeedback");
+      if (!message) {
+        box.innerHTML = "";
+        return;
+      }
+      const cls = type === "ok" ? "alert-ok" : type === "err" ? "alert-err" : "alert-warn";
+      box.innerHTML = `<div class="alert-box ${cls}">${escapeHtml(message)}</div>`;
+    }
+
+    document.getElementById("openAuthBtn").addEventListener("click", () => {
+      setAuthFeedback(null, "");
+      updateAuthModalUI();
+      openModal("authModal");
+    });
+
+    document.getElementById("emailAuthForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("kuEmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("kuPasswordInput").value;
+
+      if (!email.endsWith("@korea.ac.kr")) {
+        setAuthFeedback("err", "고려대학교 메일(@korea.ac.kr) 주소만 사용할 수 있습니다.");
+        return;
+      }
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await sendEmailVerification(cred.user);
+        setAuthFeedback(
+          "ok",
+          `${email}로 인증 메일을 발송했습니다! 메일함에서 인증 링크를 누른 뒤 '인증 완료 새로고침'을 눌러주세요.`
+        );
+        updateAuthModalUI();
+      } catch (err) {
+        if (err.code === "auth/email-already-in-use") {
+          setAuthFeedback("warn", "이미 가입된 @korea.ac.kr 메일입니다. '기존 계정 로그인' 버튼을 눌러 로그인해 주세요.");
+        } else {
+          setAuthFeedback("err", `인증 요청 오류: ${err.message}`);
+        }
+      }
+    });
+
+    document.getElementById("loginOnlyBtn").addEventListener("click", async () => {
+      const email = document.getElementById("kuEmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("kuPasswordInput").value;
+
+      if (!email.endsWith("@korea.ac.kr")) {
+        setAuthFeedback("err", "@korea.ac.kr 이메일을 입력해 주세요.");
+        return;
+      }
+      if (!password) {
+        setAuthFeedback("err", "비밀번호를 입력해 주세요.");
+        return;
+      }
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        setAuthFeedback("ok", "로그인되었습니다.");
+        updateAuthModalUI();
+      } catch (err) {
+        setAuthFeedback("err", `로그인 실패: ${err.message}`);
+      }
+    });
+
+    document.getElementById("resendVerifyBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        setAuthFeedback("ok", "인증 메일을 다시 보냈습니다.");
+      } catch (err) {
+        setAuthFeedback("err", `재발송 실패: ${err.message}`);
+      }
+    });
+
+    document.getElementById("refreshUserBtn").addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      await auth.currentUser.reload();
+      state.currentUser = auth.currentUser;
+      renderAll();
+      updateAuthModalUI();
+      if (state.currentUser.emailVerified) {
+        setAuthFeedback("ok", "학교 메일 인증이 확인되었습니다! 이제 꽃을 심을 수 있어요.");
+      } else {
+        setAuthFeedback("warn", "아직 메일 인증 완료가 확인되지 않았습니다. 메일 링크를 클릭했는지 확인해 주세요.");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      setAuthFeedback("ok", "로그아웃되었습니다.");
+      updateAuthModalUI();
+    });
+
+    /* Plant Flower Modal & 30-char Progress Bar */
+    function populatePlantForm() {
+      const select = document.getElementById("plantGardenSelect");
+      select.innerHTML = "";
+      GARDENS.forEach((g) => {
+        const opt = document.createElement("option");
+        opt.value = g.id;
+        opt.textContent = `${g.icon} ${g.name}`;
+        if (g.id === state.activeGardenId) opt.selected = true;
+        select.appendChild(opt);
+      });
+
+      const radioGrid = document.getElementById("seedRadioGrid");
+      radioGrid.innerHTML = "";
+      SEEDS.forEach((seed) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `seed-option ${state.selectedSeedInForm === seed.id ? "selected" : ""}`;
+        btn.textContent = seed.label;
+        btn.addEventListener("click", () => {
+          state.selectedSeedInForm = seed.id;
+          populatePlantForm();
+        });
+        radioGrid.appendChild(btn);
+      });
+
+      updateCharMeter();
+    }
+
+    function updateCharMeter() {
+      const textarea = document.getElementById("reviewTextarea");
+      const len = textarea.value.trim().length;
+      const minLen = 30;
+      const pct = Math.min(100, Math.round((len / minLen) * 100));
+
+      const countLabel = document.getElementById("charCountLabel");
+      const pctLabel = document.getElementById("charPercentLabel");
+      const fill = document.getElementById("charProgressFill");
+
+      pctLabel.textContent = `${pct}%`;
+      fill.style.width = `${pct}%`;
+
+      if (len >= minLen) {
+        countLabel.textContent = `${len} / ${minLen}자 (꽃을 심을 수 있어요!)`;
+        countLabel.style.color = "var(--success)";
+        fill.classList.add("ready");
+      } else {
+        const remain = minLen - len;
+        countLabel.textContent = `${len} / ${minLen}자 (${remain}자 더 필요해요)`;
+        countLabel.style.color = "var(--wood-dark)";
+        fill.classList.remove("ready");
+      }
+    }
+
+    document.getElementById("reviewTextarea").addEventListener("input", updateCharMeter);
+
+    function openPlantModalWithCheck() {
+      document.getElementById("plantFeedback").innerHTML = "";
+      populatePlantForm();
+      openModal("plantModal");
+    }
+
+    document.getElementById("openPlantBtn").addEventListener("click", openPlantModalWithCheck);
+    document.getElementById("openPlantFromPlotBtn").addEventListener("click", openPlantModalWithCheck);
+
+    document.getElementById("plantForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const feedback = document.getElementById("plantFeedback");
+      const gardenId = document.getElementById("plantGardenSelect").value;
+      const content = document.getElementById("reviewTextarea").value.trim();
+
+      if (!state.currentUser || !state.currentUser.email || !state.currentUser.email.endsWith("@korea.ac.kr")) {
+        feedback.innerHTML = `<div class="alert-box alert-err">먼저 상단 [✉️ @korea.ac.kr 인증]에서 학교 메일로 로그인해 주세요.</div>`;
+        return;
+      }
+
+      if (!state.currentUser.emailVerified) {
+        feedback.innerHTML = `<div class="alert-box alert-warn">학교 메일 인증 링크를 클릭한 뒤 [인증 완료 새로고침]을 눌러주세요.</div>`;
+        return;
+      }
+
+      if (content.length < 30) {
+        feedback.innerHTML = `<div class="alert-box alert-err">후기는 최소 30자 이상 작성해야 꽃이 피어납니다. (현재 ${content.length}자)</div>`;
+        return;
+      }
+
+      const newReview = {
+        gardenId,
+        seedId: state.selectedSeedInForm,
+        authorEmail: state.currentUser.email.toLowerCase(),
+        content,
+        waters: 0,
+        createdAtLabel: "방금 핌",
+        createdAt: serverTimestamp()
+      };
+
+      state.activeGardenId = gardenId;
+      document.getElementById("reviewTextarea").value = "";
+      updateCharMeter();
+
+      if (state.firestoreConnected) {
+        try {
+          await addDoc(collection(db, "reviews"), newReview);
+          closeModal("plantModal");
+          document.getElementById("tigerMessage").textContent =
+            "어흥! 정성스러운 후기 꽃이 텃밭에 활짝 피었어요. 다른 학우들의 꽃에도 물을 주며 응원해 주세요!";
+          return;
+        } catch (err) {
+          console.warn("Firestore 저장 오류, 로컬 저장으로 대체:", err);
+        }
+      }
+
+      const localItem = {
+        ...newReview,
+        id: `local-${Date.now()}`
+      };
+      state.reviews.unshift(localItem);
+      saveLocalFallback();
+      renderAll();
+      closeModal("plantModal");
+    });
+
+    /* Admin Modal & Moderation */
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+      document.getElementById("adminPinError").style.display = "none";
+      if (state.adminUnlocked) {
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        renderAdminDashboard();
+      } else {
+        document.getElementById("adminLockBox").style.display = "block";
+        document.getElementById("adminDashboard").style.display = "none";
+      }
+      openModal("adminModal");
+    });
+
+    document.getElementById("adminPinForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        state.adminUnlocked = true;
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinError").style.display = "none";
+        document.getElementById("adminLockBox").style.display = "none";
+        document.getElementById("adminDashboard").style.display = "block";
+        renderAdminDashboard();
+      } else {
+        document.getElementById("adminPinError").style.display = "block";
+      }
+    });
+
+    document.getElementById("lockAdminBtn").addEventListener("click", () => {
+      state.adminUnlocked = false;
+      document.getElementById("adminLockBox").style.display = "block";
+      document.getElementById("adminDashboard").style.display = "none";
+    });
+
+    function renderAdminDashboard() {
+      const totalFlowers = state.reviews.length;
+      const totalWaters = state.reviews.reduce((acc, r) => acc + (r.waters || 0), 0);
+
+      document.getElementById("adminTotalFlowers").textContent = totalFlowers;
+      document.getElementById("adminTotalWaters").textContent = totalWaters;
+
+      const listEl = document.getElementById("adminFlowerList");
+      listEl.innerHTML = "";
+
+      if (state.reviews.length === 0) {
+        listEl.innerHTML = `<p class="helper-note">등록된 꽃 후기가 없습니다.</p>`;
+        return;
+      }
+
+      state.reviews.forEach((item) => {
+        const garden = getGardenMeta(item.gardenId);
+        const seed = getSeedMeta(item.seedId);
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-size:0.82rem; font-weight:700; color:var(--wood-dark);">
+              ${garden.icon} ${garden.name} · ${seed.label} · ${escapeHtml(item.authorEmail || "익명")} · 💧 ${item.waters || 0}
+            </div>
+            <div style="font-size:0.88rem; margin-top:4px;">${escapeHtml(item.content)}</div>
+          </div>
+          <button type="button" class="btn btn-danger" style="flex-shrink:0;" data-del-id="${item.id}">삭제</button>
+        `;
+
+        row.querySelector("[data-del-id]").addEventListener("click", async () => {
+          if (!confirm("이 후기 꽃을 삭제할까요?")) return;
+          if (state.firestoreConnected && !item.isSample) {
+            try {
+              await deleteDoc(doc(db, "reviews", item.id));
+              return;
+            } catch (err) {
+              console.warn("Firestore 삭제 오류:", err);
+            }
+          }
+          state.reviews = state.reviews.filter((r) => r.id !== item.id);
+          saveLocalFallback();
+          renderAll();
+        });
+
+        listEl.appendChild(row);
+      });
+    }
+
+    /* Init Auth & Firestore Realtime Listener */
+    loadWateredIds();
+    loadLocalFallback();
+    renderAll();
+
+    onAuthStateChanged(auth, (user) => {
+      state.currentUser = user || null;
+      renderAll();
+      updateAuthModalUI();
+    });
+
+    try {
+      const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+      onSnapshot(
+        q,
+        (snapshot) => {
+          state.firestoreConnected = true;
+          const cloudItems = snapshot.docs.map((d) => {
+            const data = d.data();
+            return {
+              id: d.id,
+              gardenId: data.gardenId || GARDENS[0].id,
+              seedId: data.seedId || SEEDS[0].id,
+              authorEmail: data.authorEmail || "",
+              content: data.content || "",
+              waters: data.waters || 0,
+              createdAtLabel: data.createdAtLabel || "정원에 핀 꽃",
+              isSample: false
+            };
+          });
+
+          if (cloudItems.length > 0) {
+            state.reviews = cloudItems;
+          } else {
+            state.reviews = [...INITIAL_SAMPLE_FLOWERS];
+          }
+          renderAll();
+        },
+        (err) => {
+          console.warn("Firestore 실시간 구독 대기/권한 안내:", err.message);
+          state.firestoreConnected = false;
+          renderAll();
+        }
+      );
+    } catch (err) {
+      console.warn("Firestore 초기화 안내:", err);
+      state.firestoreConnected = false;
+      renderAll();
+    }
+  </script>
+</body>
+</html>
