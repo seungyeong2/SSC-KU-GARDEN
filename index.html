@@ -428,8 +428,7 @@
           🐯
         </div>
         <h3 class="font-ac text-2xl text-[#4B331E]">고려대 학생 이메일 인증</h3>
-        <p class="text-xs sm:text-sm text-[#8C6D53] mt-1"><strong>@korea.ac.kr</strong> 학교 메일 인증 링크를 클릭해야 입장할 수 있어요!</p>
-        <p class="text-[11px] text-[#2D6A4F] font-bold mt-1">관리자(ssctigerssc@korea.ac.kr)는 '기존 계정 로그인'으로 바로 입장</p>
+        <p class="text-xs sm:text-sm text-[#8C6D53] mt-1"><strong>@korea.ac.kr</strong> 학교 메일로 인증 링크를 받을 수 있어요!</p>
       </div>
 
       <div id="authStep1" class="space-y-4">
@@ -463,7 +462,7 @@
             <input
               type="text"
               id="kuMajorInput"
-              placeholder="예: 23학번 경영학과"
+              placeholder="예: 23 국어국문학과"
               class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
             />
           </div>
@@ -472,7 +471,7 @@
             <input
               type="text"
               id="kuNicknameInput"
-              placeholder="예: 안암새싹"
+              placeholder="예: 고대새싹"
               class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
             />
           </div>
@@ -899,8 +898,12 @@
 
     function getFixedProfile(email) {
       if (!email) return null;
+      const key = email.trim().toLowerCase();
+      if (key === "ssctigerssc@korea.ac.kr") {
+        return { major: "SSC 관리자", nickname: "관리자" };
+      }
       const profiles = loadSavedProfiles();
-      return profiles[email.trim().toLowerCase()] || null;
+      return profiles[key] || null;
     }
 
     try {
@@ -1954,11 +1957,12 @@
           const skipEmailVerify = NO_EMAIL_VERIFY_ADMIN_EMAILS.includes(normalizedEmail);
           try { await fbUser.reload(); } catch (_) {}
           if (fbUser.emailVerified === true || skipEmailVerify) {
+            const fixedProfile = getFixedProfile(normalizedEmail);
             currentUser = {
               id: "ku_" + normalizedEmail,
               email: normalizedEmail,
-              major: currentUser?.major || "고려대학교 학우",
-              nickname: currentUser?.nickname || normalizedEmail.split("@")[0],
+              major: fixedProfile?.major || currentUser?.major || "고려대학교 학우",
+              nickname: fixedProfile?.nickname || currentUser?.nickname || normalizedEmail.split("@")[0],
               verified: true,
               isAdminBypass: skipEmailVerify
             };
