@@ -4,7 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>SSC KU-GARDEN: 우리의 경험이 모여 함께 성장하는 정원</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Jua, Gowun Dodum, Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -54,6 +56,7 @@
       font-family: 'Gowun Dodum', sans-serif;
     }
 
+    /* 동물의 숲 나무 팻말 배너 */
     .wood-sign {
       background: linear-gradient(180deg, #B27B4B 0%, #8F5D33 100%);
       border: 4px solid var(--ac-wood-dark);
@@ -74,6 +77,7 @@
     .wood-sign::before { left: 13px; }
     .wood-sign::after { right: 13px; }
 
+    /* 동물의 숲 말풍선 카드 */
     .ac-card {
       background-color: #FFFDF7;
       border: 4px solid #E3D3B3;
@@ -81,6 +85,7 @@
       border-radius: 26px;
     }
 
+    /* 터치 친화적 동물의 숲 버튼 */
     .ac-btn {
       font-family: 'Jua', sans-serif;
       border-radius: 9999px;
@@ -138,6 +143,7 @@
       background-color: #F6EEDD;
     }
 
+    /* 텃밭 카드 스타일 */
     .farm-patch-card {
       background-color: var(--ac-grass);
       background-image: radial-gradient(#81C461 2px, transparent 2px);
@@ -290,7 +296,7 @@
         <div>
           <span class="inline-block bg-[#3B8A68] text-white font-ac text-xs px-2.5 py-0.5 rounded-full mb-1">정원지기 호랑이 안내</span>
           <p id="guideMessage" class="text-sm sm:text-base font-medium text-[#4B331E] leading-relaxed">
-            반가워요! <strong>고려대 이메일(@korea.ac.kr)</strong> 인증 후 10개의 텃밭에 들어가 <strong>30자 이상</strong>의 경험 꽃을 심어보세요! 🌷
+            반가워요! 고려대학교 인증 후 정원에 꽃을 심어보세요!🌷
           </p>
         </div>
       </div>
@@ -348,11 +354,10 @@
           </div>
           <div>
             <div class="flex flex-wrap items-center gap-2 mb-1">
-              <span id="detailGardenBadge" class="bg-[#FAD65B] text-[#4B331E] font-ac text-xs px-2.5 py-0.5 rounded-full">01번째 텃밭</span>
+              <span id="detailGardenBadge" class="bg-[#FAD65B] text-[#4B331E] font-ac text-xs px-2.5 py-0.5 rounded-full">01번째 텃밭 · 성장의 꽃밭</span>
               <span id="detailGardenCount" class="text-xs bg-black/25 px-2.5 py-0.5 rounded-full">피어난 꽃 0송이</span>
             </div>
-            <h2 id="detailGardenTitle" class="font-ac text-xl sm:text-3xl text-white leading-snug">성장의 꽃밭 : 자기소개서 컨설팅</h2>
-            <p id="detailGardenDesc" class="text-xs sm:text-sm text-[#F7F4EB]/90 mt-1">프로그램 소개 문구</p>
+            <h2 id="detailGardenTitle" class="font-ac text-xl sm:text-3xl text-white leading-snug">자기소개서 컨설팅</h2>
           </div>
         </div>
 
@@ -575,7 +580,7 @@
           🌱
         </div>
         <div>
-          <span id="plantGardenLabel" class="text-xs font-bold text-[#2D6A4F]">성장의 꽃밭 : 자기소개서 컨설팅</span>
+          <span id="plantGardenLabel" class="text-xs font-bold text-[#2D6A4F]">자기소개서 컨설팅</span>
           <h3 class="font-ac text-xl sm:text-2xl text-[#4B331E]">어떤 씨앗을 심을까요?</h3>
         </div>
       </div>
@@ -796,17 +801,18 @@
     const MAX_ADMIN_ATTEMPTS = 5;
     const ADMIN_LOCK_MS = 5 * 60 * 1000;
 
+    // 10개 밭: 요청하신 프로그램명을 메인 이름으로 두고 기존 꽃밭 별칭을 함께 유지
     const GARDENS = [
-      { id: 1, name: "성장의 꽃밭", program: "자기소개서 컨설팅", icon: "🌱", desc: "나만의 강점과 경험을 매력적인 문장으로 피워내는 1:1 자소서 코칭 텃밭입니다." },
-      { id: 2, name: "도전의 꽃밭", program: "면접역량 강화 클리닉", icon: "🔥", desc: "실전 모의면접과 피드백으로 긴장을 자신감으로 바꾸는 면접 훈련 텃밭입니다." },
-      { id: 3, name: "동행의 꽃밭", program: "1:1 취업컨설팅", icon: "🤝", desc: "진로 설정부터 서류·면접까지 전문 컨설턴트와 함께 걸어가는 맞춤형 텃밭입니다." },
-      { id: 4, name: "꿈의 꽃밭", program: "직무 아카데미", icon: "✨", desc: "희망 직무의 핵심 역량을 체계적으로 배우고 실무 감각을 익히는 텃밭입니다." },
-      { id: 5, name: "글로벌 꽃밭", program: "해외·외국계 취업컨설팅", icon: "🌏", desc: "영문 레쥬메부터 글로벌 기업 인터뷰까지 세계 무대를 준비하는 텃밭입니다." },
-      { id: 6, name: "인연의 꽃밭", program: "현직자 인터뷰", icon: "🎙️", desc: "생생한 직무 이야기와 채용 비하인드를 현직자에게 직접 듣는 소통의 텃밭입니다." },
-      { id: 7, name: "만남의 꽃밭", program: "선배와의 만남", icon: "☕", desc: "먼저 취업에 성공한 고려대 교우 선배들의 따뜻한 노하우가 모이는 텃밭입니다." },
-      { id: 8, name: "도약의 꽃밭", program: "현직 교우와 함께하는 취업스터디", icon: "🚀", desc: "현직 선배 멘토의 밀착 가이드 아래 학우들과 함께 합격으로 도약하는 텃밭입니다." },
-      { id: 9, name: "탐색의 꽃밭", program: "진로·취업의 이해", icon: "🧭", desc: "나에게 어울리는 진로 방향을 탐색하고 취업 준비의 첫 단추를 끼우는 텃밭입니다." },
-      { id: 10, name: "소통의 꽃밭", program: "교우 멘토링", icon: "💌", desc: "언제든 편하게 진로 고민을 나누고 응원을 주고받는 든든한 멘토링 텃밭입니다." }
+      { id: 1, program: "자기소개서 컨설팅", nickname: "성장의 꽃밭", icon: "🌱" },
+      { id: 2, program: "면접역량 강화 클리닉", nickname: "도전의 꽃밭", icon: "🔥" },
+      { id: 3, program: "1:1 취업 컨설팅", nickname: "동행의 꽃밭", icon: "🤝" },
+      { id: 4, program: "직무 아카데미", nickname: "꿈의 꽃밭", icon: "✨" },
+      { id: 5, program: "해외·외국계 취업컨설팅", nickname: "글로벌 꽃밭", icon: "🌏" },
+      { id: 6, program: "현직자 인터뷰", nickname: "인연의 꽃밭", icon: "🎙️" },
+      { id: 7, program: "선배와의 만남", nickname: "만남의 꽃밭", icon: "☕" },
+      { id: 8, program: "현직 교우와 함께하는 취업스터디", nickname: "도약의 꽃밭", icon: "🚀" },
+      { id: 9, program: "진로·취업의 이해", nickname: "탐색의 꽃밭", icon: "🧭" },
+      { id: 10, program: "교우 멘토링", nickname: "소통의 꽃밭", icon: "💌" }
     ];
 
     const SEEDS = [
@@ -1244,7 +1250,7 @@
         showToast(`고려대 메일 인증 완료! 환영합니다, ${currentUser.nickname}님 🌱`, "🎉");
 
         document.getElementById("guideMessage").innerHTML =
-          `<strong>✅ ${escapeHtml(currentUser.nickname)}</strong>님(@korea.ac.kr 인증완료) 반가워요! 텃밭을 골라 <strong>30자 이상</strong>의 소중한 경험 꽃을 심어보세요! 🌷`;
+          `반가워요! 고려대학교 인증 후 정원에 꽃을 심어보세요!🌷`;
       } catch (err) {
         showAuthStep2Message("인증 상태 확인 중 오류가 발생했습니다. 다시 시도해 주세요.");
         playSound("pop");
@@ -1267,9 +1273,8 @@
       document.getElementById("totalFlowersCount").textContent = flowers.length;
 
       const filtered = GARDENS.filter(g =>
-        g.name.toLowerCase().includes(queryStr) ||
         g.program.toLowerCase().includes(queryStr) ||
-        g.desc.toLowerCase().includes(queryStr)
+        g.nickname.toLowerCase().includes(queryStr)
       );
 
       if (filtered.length === 0) {
@@ -1288,19 +1293,20 @@
         const zoneCount = Math.max(1, Math.ceil(gardenFlowers.length / SLOTS_PER_ZONE));
         const capacitySlots = zoneCount * SLOTS_PER_ZONE;
 
+        // 12칸 미니 밭 미리보기 (4열 x 3행)
         let miniSoilCells = "";
-        for (let idx = 0; idx < 8; idx++) {
+        for (let idx = 0; idx < SLOTS_PER_ZONE; idx++) {
           const foundFlower = gardenFlowers.find(f => f.slotIndex === idx) || gardenFlowers[idx];
           if (foundFlower) {
             const seed = SEEDS.find(s => s.id === foundFlower.seedId) || SEEDS[0];
             miniSoilCells += `
-              <div class="h-11 rounded-lg bg-[#6F4523]/85 border border-[#543216] flex items-center justify-center text-2xl shadow-inner">
+              <div class="h-10 rounded-lg bg-[#6F4523]/85 border border-[#543216] flex items-center justify-center text-xl shadow-inner">
                 <span class="flower-sway">${seed.emoji}</span>
               </div>
             `;
           } else {
             miniSoilCells += `
-              <div class="h-11 rounded-lg bg-[#5E391B]/45 border border-dashed border-[#543216]/60 flex items-center justify-center text-xs text-[#E5C9A8]/60">
+              <div class="h-10 rounded-lg bg-[#5E391B]/45 border border-dashed border-[#543216]/60 flex items-center justify-center text-xs text-[#E5C9A8]/60">
                 ·
               </div>
             `;
@@ -1315,7 +1321,7 @@
                   ${garden.icon}
                 </div>
                 <div>
-                  <span class="text-xs font-bold text-[#2D6A4F]">${String(garden.id).padStart(2, '0')}번 텃밭 · ${garden.name}</span>
+                  <span class="text-xs font-bold text-[#2D6A4F]">${String(garden.id).padStart(2, '0')}번 텃밭 · ${garden.nickname}</span>
                   <h3 class="font-ac text-lg sm:text-xl text-[#4B331E] leading-snug">${garden.program}</h3>
                 </div>
               </div>
@@ -1324,17 +1330,10 @@
               </span>
             </div>
 
-            <div class="farm-soil-bed p-2.5 mb-3">
+            <div class="farm-soil-bed p-2.5">
               <div class="grid grid-cols-4 gap-2">
                 ${miniSoilCells}
               </div>
-            </div>
-
-            <div class="bg-[#FFFDF7]/90 rounded-xl px-3.5 py-2.5 border-2 border-[#784B25]/45 flex items-center justify-between gap-2">
-              <p class="text-xs text-[#5A3F26] truncate">${garden.desc}</p>
-              <span class="font-ac text-sm text-[#2D6A4F] shrink-0 flex items-center gap-1">
-                입장 <span>➡️</span>
-              </span>
             </div>
           </div>
         `;
@@ -1364,9 +1363,8 @@
       document.getElementById("mobileStickyActionBar").classList.remove("hidden");
 
       document.getElementById("detailGardenIcon").textContent = garden.icon;
-      document.getElementById("detailGardenBadge").textContent = `${String(garden.id).padStart(2, '0')}번째 텃밭`;
-      document.getElementById("detailGardenTitle").textContent = `${garden.name} : ${garden.program}`;
-      document.getElementById("detailGardenDesc").textContent = garden.desc;
+      document.getElementById("detailGardenBadge").textContent = `${String(garden.id).padStart(2, '0')}번째 텃밭 · ${garden.nickname}`;
+      document.getElementById("detailGardenTitle").textContent = garden.program;
 
       renderGardenFlowers();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1503,7 +1501,7 @@
 
       const garden = GARDENS.find(g => g.id === currentGardenId);
       document.getElementById("plantGardenLabel").textContent =
-        `${garden.name} : ${garden.program} (${zoneNum}구역 ${slotInZone}번 · 전체 ${targetSlotIndex + 1}번 흙 칸)`;
+        `${garden.program} (${garden.nickname} · ${zoneNum}구역 ${slotInZone}번)`;
 
       formSeedId = "tulip";
       formStars = 5;
@@ -1745,7 +1743,7 @@
           return `
             <div onclick="closeModal('myFlowersModal'); enterGarden(${garden.id});" class="bg-[#F9F3E6] hover:bg-[#F2E7D0] border-2 border-[#E3D3B3] rounded-2xl p-3.5 cursor-pointer transition-colors">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-bold text-[#2D6A4F]">${garden.icon} ${garden.name} (${garden.program})</span>
+                <span class="text-xs font-bold text-[#2D6A4F]">${garden.icon} ${garden.program} (${garden.nickname})</span>
                 <span class="text-xs bg-white px-2 py-0.5 rounded-full border border-[#D7C4A2]">💧 ${f.waters}</span>
               </div>
               <div class="flex items-start gap-2.5">
@@ -1834,7 +1832,7 @@
         return `
           <div class="bg-[#F9F3E6] border border-[#E3D3B3] rounded-xl p-3 flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-[#2D6A4F]">${seed.emoji} ${garden.program} · ${escapeHtml(f.authorNickname)} (💧 ${f.waters || 0})</div>
+              <div class="text-xs font-bold text-[#2D6A4F]">${seed.emoji} ${garden.program} (${garden.nickname}) · ${escapeHtml(f.authorNickname)} (💧 ${f.waters || 0})</div>
               <p class="text-xs sm:text-sm text-[#4B331E] mt-1 break-words">${escapeHtml(f.text)}</p>
             </div>
             <button onclick="adminDeleteFlower('${f.id}')" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs shrink-0">삭제</button>
