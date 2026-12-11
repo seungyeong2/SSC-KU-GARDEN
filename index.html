@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>SSC KU-GARDEN: 우리의 경험이 모여 함께 성장하는 정원</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Jua, Gowun Dodum, Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -56,7 +54,6 @@
       font-family: 'Gowun Dodum', sans-serif;
     }
 
-    /* 동물의 숲 나무 팻말 배너 */
     .wood-sign {
       background: linear-gradient(180deg, #B27B4B 0%, #8F5D33 100%);
       border: 4px solid var(--ac-wood-dark);
@@ -77,7 +74,6 @@
     .wood-sign::before { left: 13px; }
     .wood-sign::after { right: 13px; }
 
-    /* 동물의 숲 말풍선 카드 */
     .ac-card {
       background-color: #FFFDF7;
       border: 4px solid #E3D3B3;
@@ -85,7 +81,6 @@
       border-radius: 26px;
     }
 
-    /* 터치 친화적 동물의 숲 버튼 */
     .ac-btn {
       font-family: 'Jua', sans-serif;
       border-radius: 9999px;
@@ -143,7 +138,6 @@
       background-color: #F6EEDD;
     }
 
-    /* 진짜 흙 텃밭 모양 (나무 울타리 + 갈색 이랑) */
     .farm-patch-card {
       background-color: var(--ac-grass);
       background-image: radial-gradient(#81C461 2px, transparent 2px);
@@ -270,7 +264,6 @@
       </button>
 
       <div class="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-0">
-        <!-- 관리자 확인 완료 계정에게만 노출되는 버튼 -->
         <button id="adminNavBtn" onclick="openAdminModal()" class="hidden ac-btn ac-btn-cream px-3 py-2 text-xs sm:text-sm items-center gap-1">
           <span>🛡️</span>
           <span>관리자</span>
@@ -334,7 +327,7 @@
       <div id="gardensGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
     </section>
 
-    <!-- VIEW 2: 개별 텃밭 상세 (12칸 흙 텃밭) -->
+    <!-- VIEW 2: 개별 텃밭 상세 (12칸 흙 텃밭 + 구역 페이지 넘김) -->
     <section id="gardenDetailView" class="hidden space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <button onclick="goHome()" class="ac-btn ac-btn-cream px-4 py-2 text-sm sm:text-base flex items-center gap-1.5">
@@ -348,7 +341,7 @@
         </button>
       </div>
 
-      <div class="wood-sign p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3.5">
+      <div class="wood-sign p-4 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 pl-1">
           <div id="detailGardenIcon" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#FFFDF7]/20 border-2 border-[#FFFDF7]/40 flex items-center justify-center text-3xl sm:text-4xl shrink-0">
             🌱
@@ -363,11 +356,16 @@
           </div>
         </div>
 
-        <div class="bg-[#4B2C13]/65 rounded-2xl p-2.5 sm:p-3 text-xs text-[#FFFDF7] flex flex-wrap gap-2 border border-[#FFFDF7]/20">
+        <!-- 꽃 8종 범례: 위 4개 / 아래 4개 배치 -->
+        <div class="bg-[#4B2C13]/65 rounded-2xl p-2.5 sm:p-3 text-xs text-[#FFFDF7] grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 border border-[#FFFDF7]/20 shrink-0 w-full lg:w-auto">
           <span>🌷 실무꿀팁</span>
           <span>🌻 자신감상승</span>
-          <span>🌼 친절멘토링</span>
           <span>🍀 취업성공</span>
+          <span>🌺 동기부여</span>
+          <span>🌹 직무이해</span>
+          <span>🌼 경험정리</span>
+          <span>🪻 현직이해도</span>
+          <span>🌸 시야확장</span>
         </div>
       </div>
 
@@ -376,9 +374,18 @@
           <span class="bg-[#FFFDF7]/95 text-[#4B331E] font-ac text-xs sm:text-sm px-3.5 py-1.5 rounded-full border-2 border-[#784B25] shadow-2xs">
             🌱 꽃을 누르면 후기를 읽고, 빈 흙칸을 누르면 바로 심을 수 있어요!
           </span>
-          <span class="bg-[#5E391B] text-[#F7F4EB] font-ac text-xs px-3 py-1 rounded-full">
-            12칸 흙 텃밭 구역
-          </span>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="prevZoneBtn" onclick="changeGardenZone(-1)" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs min-h-[34px]">
+              ◀ 이전 구역
+            </button>
+            <span id="zonePageIndicator" class="bg-[#5E391B] text-[#F7F4EB] font-ac text-xs px-3 py-1.5 rounded-full">
+              1 / 1 구역 (12칸)
+            </span>
+            <button type="button" id="nextZoneBtn" onclick="changeGardenZone(1)" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs min-h-[34px]">
+              다음 구역 ▶
+            </button>
+          </div>
         </div>
 
         <div id="flowersPlotGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5"></div>
@@ -420,7 +427,6 @@
         <p class="text-[11px] text-[#2D6A4F] font-bold mt-1">관리자(ssctigerssc@korea.ac.kr)는 '기존 계정 로그인'으로 바로 입장</p>
       </div>
 
-      <!-- STEP 1 -->
       <div id="authStep1" class="space-y-4">
         <div>
           <label class="block font-ac text-sm text-[#4B331E] mb-1">고려대학교 이메일 주소</label>
@@ -482,7 +488,6 @@
         </div>
       </div>
 
-      <!-- 기존 계정 로그인 전용 화면 -->
       <div id="authExistingLogin" class="hidden space-y-4">
         <div class="bg-[#F9F3E6] border border-[#E3D3B3] rounded-xl px-3.5 py-2.5 text-xs text-[#6B4E16]">
           가입할 때 저장된 <strong>학번/학과</strong>와 <strong>정원 닉네임</strong>이 자동으로 유지됩니다.
@@ -526,7 +531,6 @@
         </div>
       </div>
 
-      <!-- STEP 2 -->
       <div id="authStep2" class="hidden space-y-4">
         <div class="bg-[#EBF3E8] border-2 border-[#2D6A4F]/50 rounded-2xl p-3.5 text-xs text-[#245942] space-y-1.5">
           <div class="flex items-center justify-between">
@@ -561,7 +565,7 @@
     </div>
   </div>
 
-  <!-- MODAL 2: 새 꽃 심기 모달 (최소 30자) -->
+  <!-- MODAL 2: 새 꽃 심기 모달 (최소 30자 + 비속어 삭제 안내) -->
   <div id="plantModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="ac-card w-full sm:max-w-lg rounded-b-none sm:rounded-b-[26px] p-5 sm:p-7 relative max-h-[92dvh] overflow-y-auto">
       <button onclick="closeModal('plantModal')" class="absolute right-4 top-4 w-10 h-10 rounded-full bg-[#F2E8D5] hover:bg-[#E5D5B7] flex items-center justify-center font-bold text-[#4B331E]">✕</button>
@@ -578,7 +582,7 @@
 
       <form onsubmit="handlePlantFlower(event)" class="space-y-4">
         <div>
-          <label class="block font-ac text-sm text-[#4B331E] mb-2">1. 프로그램 느낌에 맞는 씨앗 고르기</label>
+          <label class="block font-ac text-sm text-[#4B331E] mb-2">1. 프로그램에서 얻어간 씨앗 고르기 (8종)</label>
           <div id="seedSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
@@ -607,6 +611,10 @@
           <p id="charHelperText" class="text-xs text-[#8C6D53] mt-1">
             앞으로 <strong id="remainingCharsCount" class="text-[#9E6D11]">30</strong>자 더 작성하면 꽃을 심을 수 있어요!
           </p>
+
+          <div class="mt-2.5 bg-[#FDF6E2] border border-[#E3C57E] rounded-xl px-3 py-2 text-[11px] sm:text-xs text-[#6B4E16] leading-relaxed">
+            ⚠️ <strong>후기 작성 안내:</strong> 비속어, 혐오·차별 표현, 개인정보 노출 등 부적절한 언어로 작성된 후기는 관리자 검토 후 <strong>삭제 조치</strong>될 수 있습니다.
+          </div>
         </div>
 
         <button type="submit" id="submitFlowerBtn" disabled class="ac-btn ac-btn-mint w-full py-3.5 text-base sm:text-lg flex items-center justify-center gap-2">
@@ -732,7 +740,6 @@
     </div>
   </div>
 
-  <!-- Firebase SDK (v10 Modular) + 정원 애플리케이션 스크립트 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
@@ -780,16 +787,10 @@
     }
 
     const MIN_REVIEW_LENGTH = 30;
-    const TOTAL_SLOTS_PER_GARDEN = 12;
+    const SLOTS_PER_ZONE = 12;
 
-    // 시스템(Firestore 'admins' 컬렉션)에 등록된 관리자 이메일 + 기본 관리자 계정은 여기에 등록합니다.
-    const DEFAULT_ADMIN_EMAILS = [
-      "ssctigerssc@korea.ac.kr"
-    ];
-    // 기존 로그인 시 이메일 인증 절차를 생략할 관리자 계정 목록
-    const NO_EMAIL_VERIFY_ADMIN_EMAILS = [
-      "ssctigerssc@korea.ac.kr"
-    ];
+    const DEFAULT_ADMIN_EMAILS = ["ssctigerssc@korea.ac.kr"];
+    const NO_EMAIL_VERIFY_ADMIN_EMAILS = ["ssctigerssc@korea.ac.kr"];
 
     let registeredAdminEmails = [...DEFAULT_ADMIN_EMAILS];
     const MAX_ADMIN_ATTEMPTS = 5;
@@ -811,101 +812,47 @@
     const SEEDS = [
       { id: "tulip", emoji: "🌷", name: "튤립", meaning: "실무꿀팁" },
       { id: "sunflower", emoji: "🌻", name: "해바라기", meaning: "자신감상승" },
-      { id: "daisy", emoji: "🌼", name: "데이지", meaning: "친절멘토링" },
-      { id: "clover", emoji: "🍀", name: "네잎클로버", meaning: "취업성공" }
+      { id: "clover", emoji: "🍀", name: "네잎클로버", meaning: "취업성공" },
+      { id: "hibiscus", emoji: "🌺", name: "히비스커스", meaning: "동기부여" },
+      { id: "rose", emoji: "🌹", name: "장미", meaning: "직무이해" },
+      { id: "daisy", emoji: "🌼", name: "데이지", meaning: "경험정리" },
+      { id: "lavender", emoji: "🪻", name: "라벤더", meaning: "현직이해도" },
+      { id: "cherry", emoji: "🌸", name: "벚꽃", meaning: "시야확장" }
     ];
 
     const INITIAL_FLOWERS = [
-      {
-        id: "f_101", gardenId: 1, slotIndex: 0, seedId: "tulip", stars: 5,
-        authorId: "sample1", authorNickname: "안암새싹", authorMajor: "22학번 국어국문학과",
-        text: "막막했던 첫 문장을 컨설턴트님과 함께 다듬고 나서 드디어 첫 서류 합격을 맛봤어요! 경험 정리가 안 되시는 분들 꼭 신청해 보세요.",
-        waters: 16, date: "2026.12.02", isSample: true
-      },
-      {
-        id: "f_102", gardenId: 1, slotIndex: 2, seedId: "daisy", stars: 5,
-        authorId: "sample2", authorNickname: "호연지기", authorMajor: "21학번 행정학과",
-        text: "제 경험이 보잘것없다고 생각했는데 직무 역량과 자연스럽게 연결해 주셔서 큰 힘이 되었습니다. 다음 단계도 꼭 참여하려고 합니다!",
-        waters: 11, date: "2026.12.05", isSample: true
-      },
-      {
-        id: "f_103", gardenId: 1, slotIndex: 5, seedId: "clover", stars: 5,
-        authorId: "sample13", authorNickname: "민족고대", authorMajor: "23학번 사회학과",
-        text: "지원 직무 키워드를 어떻게 녹여내야 하는지 구체적인 예시와 함께 알려주셔서 자소서 작성 속도가 훨씬 빨라졌습니다!",
-        waters: 9, date: "2026.12.08", isSample: true
-      },
-      {
-        id: "f_201", gardenId: 2, slotIndex: 1, seedId: "sunflower", stars: 5,
-        authorId: "sample3", authorNickname: "면접왕호랑이", authorMajor: "21학번 전기전자공학부",
-        text: "모의면접 녹화본을 같이 보면서 시선 처리랑 답변 두괄식 구조를 교정받았어요. 실제 면접장에서 훨씬 덜 떨 수 있었습니다!",
-        waters: 19, date: "2026.12.03", isSample: true
-      },
-      {
-        id: "f_202", gardenId: 2, slotIndex: 4, seedId: "clover", stars: 5,
-        authorId: "sample4", authorNickname: "황금꽃잎", authorMajor: "22학번 경제학과",
-        text: "예상치 못한 꼬리질문에 논리적으로 대비하는 방법을 제대로 배웠습니다. 면접 앞두고 계신 학우분들께 진심으로 추천합니다!",
-        waters: 12, date: "2026.12.07", isSample: true
-      },
-      {
-        id: "f_301", gardenId: 3, slotIndex: 0, seedId: "daisy", stars: 5,
-        authorId: "sample5", authorNickname: "꿈꾸는고래", authorMajor: "20학번 경영학과",
-        text: "취업 준비 방향을 못 잡고 방황했는데, 제 성향과 강점에 맞춘 로드맵을 함께 짜주셔서 마음이 한결 든든해졌어요.",
-        waters: 15, date: "2026.12.01", isSample: true
-      },
-      {
-        id: "f_302", gardenId: 3, slotIndex: 6, seedId: "tulip", stars: 5,
-        authorId: "sample14", authorNickname: "성북천산책", authorMajor: "22학번 컴퓨터학과",
-        text: "이력서부터 포트폴리오 구성까지 1:1로 세심하게 피드백해 주셔서 서류 완성도가 눈에 띄게 좋아졌습니다. 감사합니다!",
-        waters: 10, date: "2026.12.06", isSample: true
-      },
-      {
-        id: "f_401", gardenId: 4, slotIndex: 2, seedId: "tulip", stars: 5,
-        authorId: "sample6", authorNickname: "데이터요정", authorMajor: "22학번 통계학과",
-        text: "채용공고만 봐서는 알기 어려웠던 실제 부서 업무 프로세스와 필요 역량을 체계적으로 이해할 수 있는 알찬 시간이었습니다!",
-        waters: 14, date: "2026.12.04", isSample: true
-      },
-      {
-        id: "f_501", gardenId: 5, slotIndex: 1, seedId: "sunflower", stars: 5,
-        authorId: "sample7", authorNickname: "글로벌타이거", authorMajor: "21학번 국제학부",
-        text: "영문 레쥬메 액션 동사 활용법부터 외국계 기업 특유의 컬처핏 인터뷰 전략까지 실전에 바로 쓸 수 있는 꿀팁을 얻었어요.",
-        waters: 10, date: "2026.12.06", isSample: true
-      },
-      {
-        id: "f_601", gardenId: 6, slotIndex: 3, seedId: "daisy", stars: 5,
-        authorId: "sample8", authorNickname: "궁금한학우", authorMajor: "23학번 심리학부",
-        text: "현직자분께 평소 궁금했던 직무 현실과 팀 분위기를 솔직하게 여쭤볼 수 있어서 진로 결정에 큰 도움이 되었습니다.",
-        waters: 11, date: "2026.12.05", isSample: true
-      },
-      {
-        id: "f_701", gardenId: 7, slotIndex: 0, seedId: "clover", stars: 5,
-        authorId: "sample9", authorNickname: "후배사랑", authorMajor: "22학번 미디어학부",
-        text: "작년에 저랑 똑같은 고민을 하셨던 선배님 이야기를 직접 들으니 저도 해낼 수 있다는 용기와 확신이 생겼습니다!",
-        waters: 17, date: "2026.12.08", isSample: true
-      },
-      {
-        id: "f_801", gardenId: 8, slotIndex: 1, seedId: "clover", stars: 5,
-        authorId: "sample10", authorNickname: "함께도약", authorMajor: "21학번 기계공학부",
-        text: "혼자 준비하면 지치기 쉬운데 현직 교우 선배님이 매주 과제 피드백을 꼼꼼히 해주셔서 끝까지 포기하지 않고 완주했습니다!",
-        waters: 22, date: "2026.12.09", isSample: true
-      },
-      {
-        id: "f_901", gardenId: 9, slotIndex: 2, seedId: "daisy", stars: 5,
-        authorId: "sample11", authorNickname: "새내기탐험가", authorMajor: "24학번 바이오시스템의과학부",
-        text: "저학년이라 취업 준비가 막연했는데, 지금 학기에 어떤 활동부터 시작하면 좋을지 명확하게 감을 잡을 수 있었어요!",
-        waters: 8, date: "2026.12.04", isSample: true
-      },
-      {
-        id: "f_1001", gardenId: 10, slotIndex: 0, seedId: "sunflower", stars: 5,
-        authorId: "sample12", authorNickname: "따뜻한코코아", authorMajor: "22학번 교육학과",
-        text: "교우 선배님께서 제 이력서를 보시며 진심으로 응원해 주셔서 큰 위로를 받았습니다. 후배들을 아끼는 마음이 느껴졌어요!",
-        waters: 15, date: "2026.12.10", isSample: true
-      }
+      { id: "f_101", gardenId: 1, slotIndex: 0, seedId: "tulip", stars: 5, authorId: "sample1", authorNickname: "안암새싹", authorMajor: "22학번 국어국문학과", text: "막막했던 첫 문장을 컨설턴트님과 함께 다듬고 나서 드디어 첫 서류 합격을 맛봤어요! 경험 정리가 안 되시는 분들 꼭 신청해 보세요.", waters: 16, date: "2026.12.02", isSample: true },
+      { id: "f_102", gardenId: 1, slotIndex: 1, seedId: "daisy", stars: 5, authorId: "sample2", authorNickname: "호연지기", authorMajor: "21학번 행정학과", text: "제 경험이 보잘것없다고 생각했는데 직무 역량과 자연스럽게 연결해 주셔서 큰 힘이 되었습니다. 다음 단계도 꼭 참여하려고 합니다!", waters: 11, date: "2026.12.05", isSample: true },
+      { id: "f_103", gardenId: 1, slotIndex: 2, seedId: "clover", stars: 5, authorId: "sample13", authorNickname: "민족고대", authorMajor: "23학번 사회학과", text: "지원 직무 키워드를 어떻게 녹여내야 하는지 구체적인 예시와 함께 알려주셔서 자소서 작성 속도가 훨씬 빨라졌습니다!", waters: 9, date: "2026.12.08", isSample: true },
+      { id: "f_104", gardenId: 1, slotIndex: 3, seedId: "rose", stars: 5, authorId: "sample15", authorNickname: "문과생화이팅", authorMajor: "22학번 사학과", text: "직무가 요구하는 핵심 역량과 제 프로젝트 경험을 어떻게 매칭해야 하는지 명확히 알 수 있어서 문단 구성이 훨씬 탄탄해졌어요.", waters: 13, date: "2026.12.08", isSample: true },
+      { id: "f_105", gardenId: 1, slotIndex: 4, seedId: "hibiscus", stars: 5, authorId: "sample16", authorNickname: "백양로바람", authorMajor: "21학번 경제학과", text: "지쳐 있던 취업 준비에 다시 불을 지펴준 컨설팅이었어요! 피드백을 반영해 초안을 고칠 때마다 글이 살아나는 게 느껴졌습니다.", waters: 14, date: "2026.12.09", isSample: true },
+      { id: "f_106", gardenId: 1, slotIndex: 5, seedId: "cherry", stars: 5, authorId: "sample17", authorNickname: "시야트인", authorMajor: "23학번 영어영문학과", text: "혼자 쓸 때는 보이지 않던 강점과 새로운 지원 직무 가능성까지 넓게 봐주셔서 자소서 방향을 훨씬 입체적으로 잡았습니다.", waters: 8, date: "2026.12.09", isSample: true },
+      { id: "f_107", gardenId: 1, slotIndex: 6, seedId: "lavender", stars: 5, authorId: "sample18", authorNickname: "현직눈높이", authorMajor: "22학번 정치외교학과", text: "현직 실무 관점에서 어떤 에피소드가 설득력을 갖는지 짚어주셔서 피상적인 수식어를 덜어내고 실질적인 성과를 담을 수 있었어요.", waters: 12, date: "2026.12.10", isSample: true },
+      { id: "f_108", gardenId: 1, slotIndex: 7, seedId: "sunflower", stars: 5, authorId: "sample19", authorNickname: "해맑은호랑이", authorMajor: "20학번 경영학과", text: "소심하게 썼던 문장들을 당당하게 바꿔주셔서 제 경험에 대한 자신감이 크게 올라갔어요. 수정본을 보며 뿌듯함이 컸습니다!", waters: 15, date: "2026.12.10", isSample: true },
+      { id: "f_109", gardenId: 1, slotIndex: 8, seedId: "tulip", stars: 5, authorId: "sample20", authorNickname: "소문제장인", authorMajor: "22학번 미디어학부", text: "소제목 뽑는 요령과 첫 문장 훅을 잡는 실무 팁이 정말 유용했어요. 서류 검토할 때 바로 써먹을 수 있는 노하우가 가득합니다.", waters: 10, date: "2026.12.10", isSample: true },
+      { id: "f_110", gardenId: 1, slotIndex: 9, seedId: "daisy", stars: 5, authorId: "sample21", authorNickname: "기억조각가", authorMajor: "23학번 심리학부", text: "동아리, 알바, 수업 과제로 흩어져 있던 기억들을 한 줄 스토리로 정리해 주셔서 자기소개서 전체 흐름이 매끄럽게 이어졌어요.", waters: 9, date: "2026.12.11", isSample: true },
+      { id: "f_111", gardenId: 1, slotIndex: 10, seedId: "clover", stars: 5, authorId: "sample22", authorNickname: "합격기원단", authorMajor: "21학번 산업경영공학부", text: "컨설팅 받은 자소서로 제출한 기업에서 서류 합격을 받았어요! 핵심만 짚어주신 코칭 덕분에 짧은 시간에도 완성도를 높일 수 있었습니다.", waters: 18, date: "2026.12.11", isSample: true },
+      { id: "f_112", gardenId: 1, slotIndex: 11, seedId: "hibiscus", stars: 5, authorId: "sample23", authorNickname: "꾸준함이답", authorMajor: "22학번 통계학과", text: "막연하게 미루던 자소서 작성을 구체적인 할 일 단위로 쪼개주셔서 오늘부터 바로 한 문단씩 써 내려갈 힘을 얻었습니다!", waters: 7, date: "2026.12.11", isSample: true },
+      { id: "f_113", gardenId: 1, slotIndex: 12, seedId: "rose", stars: 5, authorId: "sample24", authorNickname: "직무탐구자", authorMajor: "23학번 융합에너지공학과", text: "두 번째 구역 첫 칸에 남겨보는 후기예요! 직무별 우대 역량을 어떻게 문장으로 풀어내야 하는지 이해도가 확 높아졌습니다.", waters: 6, date: "2026.12.11", isSample: true },
+      { id: "f_114", gardenId: 1, slotIndex: 13, seedId: "lavender", stars: 5, authorId: "sample25", authorNickname: "현장감각업", authorMajor: "21학번 신소재공학부", text: "실제 현업에서 중요하게 보는 문제 해결 과정을 강조하도록 조언해 주셔서 기술과 경험의 연결고리가 훨씬 선명해졌습니다.", waters: 8, date: "2026.12.11", isSample: true },
+      { id: "f_115", gardenId: 1, slotIndex: 14, seedId: "cherry", stars: 5, authorId: "sample26", authorNickname: "넓은정원사", authorMajor: "22학번 독어독문학과", text: "한 가지 직무만 고집하다가 제 강점이 통할 수 있는 인접 직무까지 시야를 넓히게 되었어요. 정말 값진 상담이었습니다!", waters: 11, date: "2026.12.11", isSample: true },
+      { id: "f_201", gardenId: 2, slotIndex: 1, seedId: "sunflower", stars: 5, authorId: "sample3", authorNickname: "면접왕호랑이", authorMajor: "21학번 전기전자공학부", text: "모의면접 녹화본을 같이 보면서 시선 처리랑 답변 두괄식 구조를 교정받았어요. 실제 면접장에서 훨씬 덜 떨 수 있었습니다!", waters: 19, date: "2026.12.03", isSample: true },
+      { id: "f_202", gardenId: 2, slotIndex: 4, seedId: "clover", stars: 5, authorId: "sample4", authorNickname: "황금꽃잎", authorMajor: "22학번 경제학과", text: "예상치 못한 꼬리질문에 논리적으로 대비하는 방법을 제대로 배웠습니다. 면접 앞두고 계신 학우분들께 진심으로 추천합니다!", waters: 12, date: "2026.12.07", isSample: true },
+      { id: "f_301", gardenId: 3, slotIndex: 0, seedId: "daisy", stars: 5, authorId: "sample5", authorNickname: "꿈꾸는고래", authorMajor: "20학번 경영학과", text: "취업 준비 방향을 못 잡고 방황했는데, 제 성향과 강점에 맞춘 로드맵을 함께 짜주셔서 마음이 한결 든든해졌어요.", waters: 15, date: "2026.12.01", isSample: true },
+      { id: "f_401", gardenId: 4, slotIndex: 2, seedId: "tulip", stars: 5, authorId: "sample6", authorNickname: "데이터요정", authorMajor: "22학번 통계학과", text: "채용공고만 봐서는 알기 어려웠던 실제 부서 업무 프로세스와 필요 역량을 체계적으로 이해할 수 있는 알찬 시간이었습니다!", waters: 14, date: "2026.12.04", isSample: true },
+      { id: "f_501", gardenId: 5, slotIndex: 1, seedId: "sunflower", stars: 5, authorId: "sample7", authorNickname: "글로벌타이거", authorMajor: "21학번 국제학부", text: "영문 레쥬메 액션 동사 활용법부터 외국계 기업 특유의 컬처핏 인터뷰 전략까지 실전에 바로 쓸 수 있는 꿀팁을 얻었어요.", waters: 10, date: "2026.12.06", isSample: true },
+      { id: "f_601", gardenId: 6, slotIndex: 3, seedId: "lavender", stars: 5, authorId: "sample8", authorNickname: "궁금한학우", authorMajor: "23학번 심리학부", text: "현직자분께 평소 궁금했던 직무 현실과 팀 분위기를 솔직하게 여쭤볼 수 있어서 진로 결정에 큰 도움이 되었습니다.", waters: 11, date: "2026.12.05", isSample: true },
+      { id: "f_701", gardenId: 7, slotIndex: 0, seedId: "clover", stars: 5, authorId: "sample9", authorNickname: "후배사랑", authorMajor: "22학번 미디어학부", text: "작년에 저랑 똑같은 고민을 하셨던 선배님 이야기를 직접 들으니 저도 해낼 수 있다는 용기와 확신이 생겼습니다!", waters: 17, date: "2026.12.08", isSample: true },
+      { id: "f_801", gardenId: 8, slotIndex: 1, seedId: "clover", stars: 5, authorId: "sample10", authorNickname: "함께도약", authorMajor: "21학번 기계공학부", text: "혼자 준비하면 지치기 쉬운데 현직 교우 선배님이 매주 과제 피드백을 꼼꼼히 해주셔서 끝까지 포기하지 않고 완주했습니다!", waters: 22, date: "2026.12.09", isSample: true },
+      { id: "f_901", gardenId: 9, slotIndex: 2, seedId: "cherry", stars: 5, authorId: "sample11", authorNickname: "새내기탐험가", authorMajor: "24학번 바이오시스템의과학부", text: "저학년이라 취업 준비가 막연했는데, 지금 학기에 어떤 활동부터 시작하면 좋을지 명확하게 감을 잡을 수 있었어요!", waters: 8, date: "2026.12.04", isSample: true },
+      { id: "f_1001", gardenId: 10, slotIndex: 0, seedId: "hibiscus", stars: 5, authorId: "sample12", authorNickname: "따뜻한코코아", authorMajor: "22학번 교육학과", text: "교우 선배님께서 제 이력서를 보시며 진심으로 응원해 주셔서 큰 위로를 받았습니다. 후배들을 아끼는 마음이 느껴졌어요!", waters: 15, date: "2026.12.10", isSample: true }
     ];
 
     let currentUser = null;
     let flowers = [...INITIAL_FLOWERS];
     let wateredIds = [];
     let currentGardenId = null;
+    let currentZoneIndex = 0;
     let selectedFlowerId = null;
     let targetSlotIndex = null;
     let soundEnabled = true;
@@ -1338,6 +1285,8 @@
 
       grid.innerHTML = filtered.map(garden => {
         const gardenFlowers = flowers.filter(f => f.gardenId === garden.id);
+        const zoneCount = Math.max(1, Math.ceil(gardenFlowers.length / SLOTS_PER_ZONE));
+        const capacitySlots = zoneCount * SLOTS_PER_ZONE;
 
         let miniSoilCells = "";
         for (let idx = 0; idx < 8; idx++) {
@@ -1371,7 +1320,7 @@
                 </div>
               </div>
               <span class="bg-[#2D6A4F] text-white font-ac text-xs px-2.5 py-1 rounded-full shrink-0">
-                🌷 ${gardenFlowers.length} / ${TOTAL_SLOTS_PER_GARDEN}
+                🌷 ${gardenFlowers.length} / ${capacitySlots}
               </span>
             </div>
 
@@ -1395,6 +1344,7 @@
     function goHome() {
       playSound("pop");
       currentGardenId = null;
+      currentZoneIndex = 0;
       document.getElementById("gardenDetailView").classList.add("hidden");
       document.getElementById("mobileStickyActionBar").classList.add("hidden");
       document.getElementById("villageView").classList.remove("hidden");
@@ -1405,6 +1355,7 @@
     function enterGarden(gardenId) {
       playSound("pop");
       currentGardenId = gardenId;
+      currentZoneIndex = 0;
       const garden = GARDENS.find(g => g.id === gardenId);
       if (!garden) return;
 
@@ -1421,16 +1372,41 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function getGardenZonesInfo(gardenFlowers) {
+      let maxSlot = -1;
+      gardenFlowers.forEach((f, idx) => {
+        const s = typeof f.slotIndex === "number" && f.slotIndex >= 0 ? f.slotIndex : idx;
+        if (s > maxSlot) maxSlot = s;
+      });
+      const totalZones = Math.max(1, Math.floor(maxSlot / SLOTS_PER_ZONE) + 1);
+      return { totalZones, totalSlots: totalZones * SLOTS_PER_ZONE };
+    }
+
+    function changeGardenZone(delta) {
+      if (!currentGardenId) return;
+      const gardenFlowers = flowers.filter(f => f.gardenId === currentGardenId);
+      const { totalZones } = getGardenZonesInfo(gardenFlowers);
+      const nextIdx = currentZoneIndex + delta;
+      if (nextIdx < 0 || nextIdx >= totalZones) return;
+      playSound("pop");
+      currentZoneIndex = nextIdx;
+      renderGardenFlowers();
+    }
+
     function renderGardenFlowers(newlyPlantedId = null) {
       const grid = document.getElementById("flowersPlotGrid");
       const gardenFlowers = flowers.filter(f => f.gardenId === currentGardenId);
       document.getElementById("detailGardenCount").textContent = `피어난 꽃 ${gardenFlowers.length}송이`;
 
-      const slotMap = new Array(TOTAL_SLOTS_PER_GARDEN).fill(null);
+      const { totalZones, totalSlots } = getGardenZonesInfo(gardenFlowers);
+      if (currentZoneIndex >= totalZones) currentZoneIndex = totalZones - 1;
+      if (currentZoneIndex < 0) currentZoneIndex = 0;
+
+      const slotMap = new Array(totalSlots).fill(null);
       const unslotted = [];
 
       gardenFlowers.forEach(f => {
-        if (typeof f.slotIndex === "number" && f.slotIndex >= 0 && f.slotIndex < TOTAL_SLOTS_PER_GARDEN && !slotMap[f.slotIndex]) {
+        if (typeof f.slotIndex === "number" && f.slotIndex >= 0 && f.slotIndex < totalSlots && !slotMap[f.slotIndex]) {
           slotMap[f.slotIndex] = f;
         } else {
           unslotted.push(f);
@@ -1439,13 +1415,25 @@
 
       unslotted.forEach(f => {
         const emptyIdx = slotMap.findIndex(item => item === null);
-        if (emptyIdx !== -1) slotMap[emptyIdx] = f;
+        if (emptyIdx !== -1) {
+          slotMap[emptyIdx] = f;
+        } else {
+          slotMap.push(f);
+        }
       });
 
-      const totalCells = Math.max(TOTAL_SLOTS_PER_GARDEN, gardenFlowers.length);
-      let html = "";
+      const startIdx = currentZoneIndex * SLOTS_PER_ZONE;
+      const endIdx = startIdx + SLOTS_PER_ZONE;
 
-      for (let i = 0; i < totalCells; i++) {
+      const indicator = document.getElementById("zonePageIndicator");
+      const prevBtn = document.getElementById("prevZoneBtn");
+      const nextBtn = document.getElementById("nextZoneBtn");
+      if (indicator) indicator.textContent = `${currentZoneIndex + 1} / ${totalZones} 구역 (${SLOTS_PER_ZONE}칸)`;
+      if (prevBtn) prevBtn.disabled = currentZoneIndex <= 0;
+      if (nextBtn) nextBtn.disabled = currentZoneIndex >= totalZones - 1;
+
+      let html = "";
+      for (let i = startIdx; i < endIdx; i++) {
         const flower = slotMap[i];
         if (flower) {
           const seed = SEEDS.find(s => s.id === flower.seedId) || SEEDS[0];
@@ -1487,6 +1475,20 @@
       grid.innerHTML = html;
     }
 
+    function findFirstAvailableSlot(gardenId, preferredSlot = null) {
+      const used = new Set(
+        flowers
+          .filter(f => f.gardenId === gardenId && typeof f.slotIndex === "number" && f.slotIndex >= 0)
+          .map(f => f.slotIndex)
+      );
+      if (typeof preferredSlot === "number" && preferredSlot >= 0 && !used.has(preferredSlot)) {
+        return preferredSlot;
+      }
+      let slot = 0;
+      while (used.has(slot)) slot += 1;
+      return slot;
+    }
+
     function openPlantModal(slotIdx = null) {
       playSound("pop");
       if (!currentUser || !currentUser.verified) {
@@ -1495,18 +1497,13 @@
         return;
       }
 
-      if (slotIdx === null) {
-        const gardenFlowers = flowers.filter(f => f.gardenId === currentGardenId);
-        const usedSlots = gardenFlowers.map(f => f.slotIndex);
-        let freeSlot = 0;
-        while (usedSlots.includes(freeSlot)) freeSlot++;
-        targetSlotIndex = freeSlot;
-      } else {
-        targetSlotIndex = slotIdx;
-      }
+      targetSlotIndex = findFirstAvailableSlot(currentGardenId, slotIdx);
+      const zoneNum = Math.floor(targetSlotIndex / SLOTS_PER_ZONE) + 1;
+      const slotInZone = (targetSlotIndex % SLOTS_PER_ZONE) + 1;
 
       const garden = GARDENS.find(g => g.id === currentGardenId);
-      document.getElementById("plantGardenLabel").textContent = `${garden.name} : ${garden.program} (${targetSlotIndex + 1}번 흙 칸)`;
+      document.getElementById("plantGardenLabel").textContent =
+        `${garden.name} : ${garden.program} (${zoneNum}구역 ${slotInZone}번 · 전체 ${targetSlotIndex + 1}번 흙 칸)`;
 
       formSeedId = "tulip";
       formStars = 5;
@@ -1592,13 +1589,14 @@
         return;
       }
 
+      const assignedSlot = findFirstAvailableSlot(currentGardenId, targetSlotIndex);
       const today = new Date();
       const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
 
       const newFlower = {
-        id: "f_" + Date.now(),
+        id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         gardenId: currentGardenId,
-        slotIndex: targetSlotIndex,
+        slotIndex: assignedSlot,
         seedId: formSeedId,
         stars: formStars,
         authorId: currentUser.id,
@@ -1621,6 +1619,7 @@
         } catch (_) {}
       }
 
+      currentZoneIndex = Math.floor(assignedSlot / SLOTS_PER_ZONE);
       flowers.push(newFlower);
       saveState();
       closeModal("plantModal");
@@ -1628,7 +1627,7 @@
       renderGardenFlowers(newFlower.id);
       renderVillageGardens();
       playSound("bloom");
-      showToast("축하해요! 선택한 흙 칸에 경험 꽃이 피어났습니다! 🌸", "✨");
+      showToast(`축하해요! ${currentZoneIndex + 1}구역에 경험 꽃이 피어났습니다! 🌸`, "✨");
     }
 
     function openFlowerDetail(flowerId) {
@@ -1892,6 +1891,7 @@
       } catch (_) {}
       flowers = [...INITIAL_FLOWERS];
       wateredIds = [];
+      currentZoneIndex = 0;
       saveState();
       renderAuthArea();
       if (currentGardenId) {
@@ -1911,6 +1911,7 @@
 
     window.goHome = goHome;
     window.enterGarden = enterGarden;
+    window.changeGardenZone = changeGardenZone;
     window.toggleSound = toggleSound;
     window.openLoginModal = openLoginModal;
     window.openExistingLoginView = openExistingLoginView;
