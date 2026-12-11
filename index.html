@@ -413,7 +413,7 @@
       <p>🌿 <strong>SSC KU-GARDEN</strong> : 우리의 경험이 모여 함께 성장하는 정원 (취업은 SSC)</p>
       <div class="flex items-center gap-3">
         <span>@korea.ac.kr 인증 · Firebase 연동</span>
-        <button onclick="resetDemoData()" class="underline hover:text-[#4B331E] py-1">샘플 초기화</button>
+        <button id="resetDemoFooterBtn" onclick="resetDemoData()" class="hidden underline hover:text-[#4B331E] py-1">샘플 초기화</button>
       </div>
     </div>
   </footer>
@@ -993,15 +993,26 @@
 
     function updateAdminNavVisibility() {
       const adminBtn = document.getElementById("adminNavBtn");
-      if (!adminBtn) return;
+      const resetFooterBtn = document.getElementById("resetDemoFooterBtn");
+      const isAdmin = isCurrentUserAdmin();
 
-      if (isCurrentUserAdmin()) {
-        adminBtn.classList.remove("hidden");
-        adminBtn.classList.add("flex");
-      } else {
-        adminBtn.classList.add("hidden");
-        adminBtn.classList.remove("flex");
-        resetAdminModalState();
+      if (adminBtn) {
+        if (isAdmin) {
+          adminBtn.classList.remove("hidden");
+          adminBtn.classList.add("flex");
+        } else {
+          adminBtn.classList.add("hidden");
+          adminBtn.classList.remove("flex");
+          resetAdminModalState();
+        }
+      }
+
+      if (resetFooterBtn) {
+        if (isAdmin) {
+          resetFooterBtn.classList.remove("hidden");
+        } else {
+          resetFooterBtn.classList.add("hidden");
+        }
       }
     }
 
@@ -2018,11 +2029,4 @@
       }
     }
 
-    window.addEventListener("DOMContentLoaded", () => {
-      updateSyncBadge();
-      renderAuthArea();
-      renderVillageGardens();
-    });
-  </script>
-</body>
-</html>
+  
