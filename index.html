@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>SSC KU-GARDEN: 우리의 경험이 모여 함께 성장하는 정원</title>
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Jua, Gowun Dodum, Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -17,8 +15,8 @@
       --ac-meadow: #EBF3E8;
       --ac-mint: #6CC49E;
       --ac-mint-dark: #2D6A4F;
-      --ku-crimson: #8B1E3F;
-      --ku-crimson-dark: #63122B;
+      --ac-amber: #D99B26;
+      --ac-amber-dark: #A67212;
       --ac-wood: #9E683B;
       --ac-wood-dark: #653E1E;
       --ac-soil-dark: #6F4523;
@@ -43,7 +41,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* 모바일 입력창 자동 줌 방지 (최소 16px) */
     input, textarea, select {
       font-size: 16px !important;
     }
@@ -57,7 +54,6 @@
       font-family: 'Gowun Dodum', sans-serif;
     }
 
-    /* 동물의 숲 나무 팻말 배너 */
     .wood-sign {
       background: linear-gradient(180deg, #B27B4B 0%, #8F5D33 100%);
       border: 4px solid var(--ac-wood-dark);
@@ -78,7 +74,6 @@
     .wood-sign::before { left: 13px; }
     .wood-sign::after { right: 13px; }
 
-    /* 동물의 숲 말풍선 카드 */
     .ac-card {
       background-color: #FFFDF7;
       border: 4px solid #E3D3B3;
@@ -86,7 +81,6 @@
       border-radius: 26px;
     }
 
-    /* 터치 친화적 동물의 숲 버튼 (최소 높이 44px 확보) */
     .ac-btn {
       font-family: 'Jua', sans-serif;
       border-radius: 9999px;
@@ -114,14 +108,14 @@
       background-color: #2D6A4F;
     }
 
-    .ac-btn-crimson {
-      background-color: var(--ku-crimson);
+    .ac-btn-amber {
+      background-color: #D99B26;
       color: #FFFDF7;
-      border: 3px solid var(--ku-crimson-dark);
-      box-shadow: 0 4px 0 var(--ku-crimson-dark);
+      border: 3px solid #9E6D11;
+      box-shadow: 0 4px 0 #9E6D11;
     }
-    .ac-btn-crimson:hover:not(:disabled) {
-      background-color: #741733;
+    .ac-btn-amber:hover:not(:disabled) {
+      background-color: #C28619;
     }
 
     .ac-btn-yellow {
@@ -144,9 +138,6 @@
       background-color: #F6EEDD;
     }
 
-    /* ========================================== */
-    /* 진짜 흙 텃밭 모양 (나무 울타리 + 갈색 이랑) */
-    /* ========================================== */
     .farm-patch-card {
       background-color: var(--ac-grass);
       background-image: radial-gradient(#81C461 2px, transparent 2px);
@@ -161,7 +152,6 @@
       box-shadow: 0 10px 0 #583518, 0 15px 24px rgba(75, 51, 30, 0.22);
     }
 
-    /* 텃밭 내부 갈색 흙 이랑 */
     .farm-soil-bed {
       background-color: var(--ac-soil-mid);
       background-image:
@@ -179,7 +169,6 @@
       border-radius: 18px;
     }
 
-    /* 꽃밭 상세 화면의 나무 울타리 잔디 마당 */
     .garden-meadow {
       background-color: var(--ac-grass);
       background-image:
@@ -192,7 +181,6 @@
       border-radius: 30px;
     }
 
-    /* 꽃이 심어진 흙 칸 */
     .soil-cell {
       background: radial-gradient(circle at 35% 30%, #A16B3F, #764A27);
       border: 3.5px solid #593518;
@@ -214,7 +202,6 @@
       border-color: #FAD65B;
     }
 
-    /* 비어 있는 흙 칸 */
     .soil-cell-empty {
       background: radial-gradient(circle at 50% 50%, #885831, #6E4422);
       border: 3px dashed #523015;
@@ -259,32 +246,34 @@
 </head>
 <body class="flex flex-col">
 
-  <!-- 상단 내비게이션 헤더 (모바일 퍼스트 최적화) -->
+  <!-- 상단 내비게이션 헤더 -->
   <header class="sticky top-0 z-40 bg-[#FFFDF7]/95 backdrop-blur-md border-b-4 border-[#E3D3B3] px-3 sm:px-5 py-2.5 sm:py-3 shadow-xs">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <!-- 로고 & 제목 & "취업은 SSC" 뱃지 -->
       <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none min-h-[44px]">
-        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#8B1E3F] border-3 border-[#63122B] flex items-center justify-center text-2xl shadow-xs group-hover:rotate-6 transition-transform shrink-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#3B8A68] border-3 border-[#245942] flex items-center justify-center text-2xl shadow-xs group-hover:rotate-6 transition-transform shrink-0">
           🌱
         </div>
         <div>
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="font-ac text-lg sm:text-2xl text-[#8B1E3F] tracking-tight leading-none">SSC KU-GARDEN</span>
+            <span class="font-ac text-lg sm:text-2xl text-[#3F6648] tracking-tight leading-none">SSC KU-GARDEN</span>
             <span class="text-[11px] sm:text-xs font-bold bg-[#FAD65B] text-[#4B331E] px-2.5 py-0.5 rounded-full border border-[#D3A41E] shadow-2xs">취업은 SSC</span>
+            <span id="firebaseSyncBadge" class="text-[11px] font-bold bg-[#EBF3E8] text-[#2D6A4F] px-2 py-0.5 rounded-full border border-[#2D6A4F]/30">🌿 정원 준비 중</span>
           </div>
           <p class="font-story text-xs sm:text-sm font-bold text-[#2D6A4F] mt-0.5 leading-tight">우리의 경험이 모여 함께 성장하는 정원</p>
         </div>
       </button>
 
-      <!-- 우측 인증 로그인 / 효과음 버튼 -->
       <div class="flex items-center gap-1.5 sm:gap-2 ml-auto sm:ml-0">
+        <button id="adminNavBtn" onclick="openAdminModal()" class="hidden ac-btn ac-btn-cream px-3 py-2 text-xs sm:text-sm items-center gap-1">
+          <span>🛡️</span>
+          <span>관리자</span>
+        </button>
+
         <button id="soundToggleBtn" onclick="toggleSound()" title="효과음 켜기/끄기" class="ac-btn ac-btn-cream px-3 py-2 text-sm flex items-center justify-center gap-1">
           <span id="soundIcon">🔊</span>
         </button>
 
-        <div id="authArea">
-          <!-- JS로 렌더링 -->
-        </div>
+        <div id="authArea"></div>
       </div>
     </div>
   </header>
@@ -292,14 +281,14 @@
   <!-- 메인 콘텐츠 컨테이너 -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-5 py-5 sm:py-7 pb-24 sm:pb-12">
 
-    <!-- 상단 정원 안내 말풍선 -->
+    <!-- 상단 정원 안내 말풍선 및 내가 심은 꽃 카운터 -->
     <div class="ac-card p-4 sm:p-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
       <div class="flex items-center gap-3">
-        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FDE8EE] border-3 border-[#8B1E3F]/35 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#FDF3D7] border-3 border-[#D99B26]/50 flex items-center justify-center text-2xl sm:text-3xl shrink-0">
           🐯
         </div>
         <div>
-          <span class="inline-block bg-[#8B1E3F] text-white font-ac text-xs px-2.5 py-0.5 rounded-full mb-1">정원 지기 호랑이 안내</span>
+          <span class="inline-block bg-[#3B8A68] text-white font-ac text-xs px-2.5 py-0.5 rounded-full mb-1">정원지기 호랑이 안내</span>
           <p id="guideMessage" class="text-sm sm:text-base font-medium text-[#4B331E] leading-relaxed">
             반가워요! <strong>고려대 이메일(@korea.ac.kr)</strong> 인증 후 10개의 텃밭에 들어가 <strong>30자 이상</strong>의 경험 꽃을 심어보세요! 🌷
           </p>
@@ -307,13 +296,11 @@
       </div>
       <button onclick="openMyFlowersModal()" class="ac-btn ac-btn-cream px-4 py-2 text-sm flex items-center gap-1.5 self-end sm:self-center shrink-0">
         <span>🧺</span>
-        <span>내가 심은 꽃 <strong id="myFlowerCountBadge" class="text-[#8B1E3F]">0</strong></span>
+        <span>내가 심은 꽃 <strong id="myFlowerCountBadge" class="text-[#2D6A4F]">0</strong></span>
       </button>
     </div>
 
-    <!-- ========================================== -->
-    <!-- VIEW 1: 10개의 진짜 흙 텃밭 마을 지도 (홈 화면) -->
-    <!-- ========================================== -->
+    <!-- VIEW 1: 10개 프로그램 텃밭 마을 지도 -->
     <section id="villageView" class="space-y-5">
       <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
@@ -337,17 +324,11 @@
         </div>
       </div>
 
-      <!-- 10개의 흙 텃밭 구역 그리드 -->
-      <div id="gardensGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <!-- JS 렌더링 -->
-      </div>
+      <div id="gardensGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"></div>
     </section>
 
-    <!-- ========================================== -->
-    <!-- VIEW 2: 개별 텃밭 상세 화면 (4x3 흙 칸 격자) -->
-    <!-- ========================================== -->
+    <!-- VIEW 2: 개별 텃밭 상세 (12칸 흙 텃밭 + 구역 페이지 넘김) -->
     <section id="gardenDetailView" class="hidden space-y-5">
-      <!-- 상단 뒤로가기 & 데스크톱용 꽃 심기 버튼 -->
       <div class="flex flex-wrap items-center justify-between gap-2.5">
         <button onclick="goHome()" class="ac-btn ac-btn-cream px-4 py-2 text-sm sm:text-base flex items-center gap-1.5">
           <span>⬅️</span>
@@ -360,8 +341,7 @@
         </button>
       </div>
 
-      <!-- 나무 팻말 헤더 -->
-      <div class="wood-sign p-4 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-3.5">
+      <div class="wood-sign p-4 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 pl-1">
           <div id="detailGardenIcon" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#FFFDF7]/20 border-2 border-[#FFFDF7]/40 flex items-center justify-center text-3xl sm:text-4xl shrink-0">
             🌱
@@ -376,36 +356,45 @@
           </div>
         </div>
 
-        <!-- 씨앗 꽃말 범례 -->
-        <div class="bg-[#4B2C13]/65 rounded-2xl p-2.5 sm:p-3 text-xs text-[#FFFDF7] flex flex-wrap gap-2 border border-[#FFFDF7]/20">
+        <!-- 꽃 8종 범례: 위 4개 / 아래 4개 배치 -->
+        <div class="bg-[#4B2C13]/65 rounded-2xl p-2.5 sm:p-3 text-xs text-[#FFFDF7] grid grid-cols-2 sm:grid-cols-4 gap-x-3 gap-y-1.5 border border-[#FFFDF7]/20 shrink-0 w-full lg:w-auto">
           <span>🌷 실무꿀팁</span>
           <span>🌻 자신감상승</span>
-          <span>🌼 친절멘토링</span>
           <span>🍀 취업성공</span>
+          <span>🌺 동기부여</span>
+          <span>🌹 직무이해</span>
+          <span>🌼 경험정리</span>
+          <span>🪻 현직이해도</span>
+          <span>🌸 시야확장</span>
         </div>
       </div>
 
-      <!-- 나무 울타리로 둘러싸인 실제 흙 텃밭 마당 (나비·벌 없음) -->
       <div class="garden-meadow p-4 sm:p-7">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <span class="bg-[#FFFDF7]/95 text-[#4B331E] font-ac text-xs sm:text-sm px-3.5 py-1.5 rounded-full border-2 border-[#784B25] shadow-2xs">
             🌱 꽃을 누르면 후기를 읽고, 빈 흙칸을 누르면 바로 심을 수 있어요!
           </span>
-          <span class="bg-[#5E391B] text-[#F7F4EB] font-ac text-xs px-3 py-1 rounded-full">
-            12칸 흙 텃밭 구역
-          </span>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="prevZoneBtn" onclick="changeGardenZone(-1)" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs min-h-[34px]">
+              ◀ 이전 구역
+            </button>
+            <span id="zonePageIndicator" class="bg-[#5E391B] text-[#F7F4EB] font-ac text-xs px-3 py-1.5 rounded-full">
+              1 / 1 구역 (12칸)
+            </span>
+            <button type="button" id="nextZoneBtn" onclick="changeGardenZone(1)" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs min-h-[34px]">
+              다음 구역 ▶
+            </button>
+          </div>
         </div>
 
-        <!-- 모바일 2열 / 태블릿 3열 / PC 4열 흙 칸 그리드 -->
-        <div id="flowersPlotGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5">
-          <!-- JS 렌더링 -->
-        </div>
+        <div id="flowersPlotGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5 sm:gap-5"></div>
       </div>
     </section>
 
   </main>
 
-  <!-- 모바일 전용 하단 고정 액션 바 (꽃밭 상세 화면에서만 노출되어 엄지손가락 터치 최적화) -->
+  <!-- 모바일 하단 고정 액션 바 -->
   <div id="mobileStickyActionBar" class="sm:hidden fixed bottom-0 inset-x-0 z-30 hidden bg-[#FFFDF7]/95 backdrop-blur-md border-t-4 border-[#E3D3B3] px-4 py-2.5 shadow-lg">
     <button onclick="openPlantModal(null)" class="ac-btn ac-btn-yellow w-full py-3 text-base flex items-center justify-center gap-2">
       <span>🌱</span>
@@ -418,28 +407,26 @@
     <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <p>🌿 <strong>SSC KU-GARDEN</strong> : 우리의 경험이 모여 함께 성장하는 정원 (취업은 SSC)</p>
       <div class="flex items-center gap-3">
-        <span>@korea.ac.kr 인증 기반</span>
+        <span>@korea.ac.kr 인증 · Firebase 연동</span>
         <button onclick="resetDemoData()" class="underline hover:text-[#4B331E] py-1">샘플 초기화</button>
       </div>
     </div>
   </footer>
 
-  <!-- ========================================== -->
-  <!-- MODAL 1: 고려대 이메일(@korea.ac.kr) 2단계 인증 모달 -->
-  <!-- ========================================== -->
+  <!-- MODAL 1: @korea.ac.kr 학교 메일 인증 모달 -->
   <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="ac-card w-full sm:max-w-md rounded-b-none sm:rounded-b-[26px] p-5 sm:p-7 relative max-h-[92dvh] overflow-y-auto">
       <button onclick="closeModal('loginModal')" class="absolute right-4 top-4 w-10 h-10 rounded-full bg-[#F2E8D5] hover:bg-[#E5D5B7] flex items-center justify-center font-bold text-[#4B331E]">✕</button>
 
       <div class="text-center mb-5">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#8B1E3F] border-3 border-[#63122B] flex items-center justify-center text-3xl mb-2 shadow-xs">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#3B8A68] border-3 border-[#245942] flex items-center justify-center text-3xl mb-2 shadow-xs">
           🐯
         </div>
         <h3 class="font-ac text-2xl text-[#4B331E]">고려대 학생 이메일 인증</h3>
-        <p class="text-xs sm:text-sm text-[#8C6D53] mt-1"><strong>@korea.ac.kr</strong> 학교 메일 인증 후 꽃을 심을 수 있어요!</p>
+        <p class="text-xs sm:text-sm text-[#8C6D53] mt-1"><strong>@korea.ac.kr</strong> 학교 메일 인증 링크를 클릭해야 입장할 수 있어요!</p>
+        <p class="text-[11px] text-[#2D6A4F] font-bold mt-1">관리자(ssctigerssc@korea.ac.kr)는 '기존 계정 로그인'으로 바로 입장</p>
       </div>
 
-      <!-- STEP 1: 학교 이메일 입력 -->
       <div id="authStep1" class="space-y-4">
         <div>
           <label class="block font-ac text-sm text-[#4B331E] mb-1">고려대학교 이메일 주소</label>
@@ -447,84 +434,138 @@
             type="email"
             id="kuEmailInput"
             placeholder="예: tiger2026@korea.ac.kr"
-            class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#8B1E3F]"
+            class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
           />
-          <p id="emailErrorMsg" class="hidden text-xs font-bold text-[#8B1E3F] mt-1.5">
+          <p id="emailErrorMsg" class="hidden text-xs font-bold text-[#9E6D11] mt-1.5">
             ⚠️ 반드시 @korea.ac.kr 로 끝나는 고려대학교 이메일을 입력해 주세요!
           </p>
         </div>
 
+        <div>
+          <label class="block font-ac text-sm text-[#4B331E] mb-1">비밀번호 (6자 이상)</label>
+          <input
+            type="password"
+            id="kuPasswordInput"
+            minlength="6"
+            placeholder="6자 이상 비밀번호 입력"
+            class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
+          />
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-ac text-sm text-[#4B331E] mb-1">학번 / 학과</label>
+            <label class="block font-ac text-sm text-[#4B331E] mb-1">학번 / 학과 <span class="text-[11px] font-normal text-[#2D6A4F]">(최초 가입 시 고정)</span></label>
             <input
               type="text"
               id="kuMajorInput"
               placeholder="예: 23학번 경영학과"
-              class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#2D6A4F]"
+              class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
             />
           </div>
           <div>
-            <label class="block font-ac text-sm text-[#4B331E] mb-1">정원 닉네임</label>
+            <label class="block font-ac text-sm text-[#4B331E] mb-1">정원 닉네임 <span class="text-[11px] font-normal text-[#2D6A4F]">(최초 가입 시 고정)</span></label>
             <input
               type="text"
               id="kuNicknameInput"
-              placeholder="예: 안암동호랑이"
-              class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2 focus:outline-none focus:border-[#2D6A4F]"
+              placeholder="예: 안암새싹"
+              class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
             />
           </div>
         </div>
 
-        <div class="bg-[#FDF4F6] border border-[#E5B8C4] rounded-xl p-3 text-xs text-[#741733]">
-          🔒 <strong>재학생 전용 보안:</strong> 외부인 도배 방지를 위해 <strong>@korea.ac.kr</strong> 메일 인증을 완료한 고려대 학우만 참여할 수 있습니다.
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" onclick="sendVerificationCode()" class="ac-btn ac-btn-mint flex-1 py-3 text-sm sm:text-base">
+            ✉️ 인증 메일 보내기
+          </button>
+          <button type="button" onclick="openExistingLoginView()" class="ac-btn ac-btn-cream px-4 py-3 text-xs sm:text-sm">
+            기존 계정 로그인
+          </button>
         </div>
 
-        <button type="button" onclick="sendVerificationCode()" class="ac-btn ac-btn-crimson w-full py-3 text-base sm:text-lg">
-          ✉️ 인증번호 발송
-        </button>
+        <div class="pt-2 border-t border-dashed border-[#E3D3B3] text-center text-[11px] text-[#8C6D53] leading-relaxed">
+          문의: seung02@korea.ac.kr / 02-3290-1098<br/>
+          (비밀번호 변경 및 계정 삭제 등)
+        </div>
       </div>
 
-      <!-- STEP 2: 6자리 인증번호 확인 -->
-      <div id="authStep2" class="hidden space-y-4">
-        <div class="bg-[#EBF3E8] border-2 border-[#2D6A4F]/50 rounded-2xl p-3.5 text-xs text-[#245942]">
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-bold">📩 [체험용 학교 웹메일 수신함]</span>
-            <span class="bg-[#2D6A4F] text-white px-2 py-0.5 rounded-full text-[10px]">방금 도착</span>
-          </div>
-          <p><span id="sentToEmailText" class="font-bold underline"></span> 로 인증번호가 도착했습니다.</p>
-          <p class="mt-1.5 text-sm font-ac text-[#8B1E3F]">인증번호 6자리: <span id="generatedCodeDisplay" class="tracking-widest bg-white px-2.5 py-0.5 rounded border border-[#BCE3D0]">000000</span></p>
+      <div id="authExistingLogin" class="hidden space-y-4">
+        <div class="bg-[#F9F3E6] border border-[#E3D3B3] rounded-xl px-3.5 py-2.5 text-xs text-[#6B4E16]">
+          가입할 때 저장된 <strong>학번/학과</strong>와 <strong>정원 닉네임</strong>이 자동으로 유지됩니다.
         </div>
 
         <div>
-          <label class="block font-ac text-sm text-[#4B331E] mb-1">인증번호 6자리 입력</label>
+          <label class="block font-ac text-sm text-[#4B331E] mb-1">고려대학교 이메일 주소</label>
           <input
-            type="text"
-            inputmode="numeric"
-            id="verifyCodeInput"
-            maxlength="6"
-            placeholder="6자리 숫자 입력"
-            class="w-full min-h-[48px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 text-center font-ac text-xl tracking-widest focus:outline-none focus:border-[#2D6A4F]"
+            type="email"
+            id="existingEmailInput"
+            placeholder="예: tiger2026@korea.ac.kr"
+            class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
           />
-          <p id="codeErrorMsg" class="hidden text-xs font-bold text-[#8B1E3F] mt-1">
-            ⚠️ 인증번호가 일치하지 않습니다. 다시 확인해 주세요!
+          <p id="existingEmailErrorMsg" class="hidden text-xs font-bold text-[#9E6D11] mt-1.5">
+            ⚠️ 반드시 @korea.ac.kr 로 끝나는 고려대학교 이메일을 입력해 주세요!
           </p>
         </div>
 
-        <div class="flex gap-2">
+        <div>
+          <label class="block font-ac text-sm text-[#4B331E] mb-1">비밀번호</label>
+          <input
+            type="password"
+            id="existingPasswordInput"
+            placeholder="비밀번호 입력"
+            class="w-full min-h-[46px] bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#2D6A4F]"
+          />
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" onclick="backToStep1()" class="ac-btn ac-btn-cream px-4 py-3 text-sm">
+            이전 (신규 인증)
+          </button>
+          <button type="button" onclick="loginExistingKuAccount()" class="ac-btn ac-btn-mint flex-1 py-3 text-base">
+            로그인하기
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-dashed border-[#E3D3B3] text-center text-[11px] text-[#8C6D53] leading-relaxed">
+          문의: seung02@korea.ac.kr / 02-3290-1098<br/>
+          (비밀번호 변경 및 계정 삭제 등)
+        </div>
+      </div>
+
+      <div id="authStep2" class="hidden space-y-4">
+        <div class="bg-[#EBF3E8] border-2 border-[#2D6A4F]/50 rounded-2xl p-3.5 text-xs text-[#245942] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">📩 학교 메일 인증 링크 발송됨</span>
+            <span class="bg-[#2D6A4F] text-white px-2 py-0.5 rounded-full text-[10px]">메일함 확인</span>
+          </div>
+          <p><span id="sentToEmailText" class="font-bold underline"></span> 로 인증 메일을 보냈습니다.</p>
+          <p class="text-[11px] text-[#245942]/90">
+            받은편지함(또는 <strong>스팸함/정크메일함</strong>)에서 Firebase 인증 링크를 클릭한 뒤, 아래 <strong>인증 완료 확인 및 입장</strong> 버튼을 눌러주세요.
+          </p>
+        </div>
+
+        <div id="authStep2Status" class="hidden bg-[#FDF6E2] border border-[#E3C57E] rounded-xl p-3 text-xs font-bold text-[#6B4E16]"></div>
+
+        <div class="flex flex-wrap gap-2">
           <button type="button" onclick="backToStep1()" class="ac-btn ac-btn-cream px-4 py-3 text-sm">
             이전
           </button>
-          <button type="button" onclick="completeVerification()" class="ac-btn ac-btn-mint flex-1 py-3 text-base sm:text-lg">
-            ✅ 인증 완료 및 입장
+          <button type="button" onclick="resendVerificationEmail()" class="ac-btn ac-btn-cream px-3.5 py-3 text-sm">
+            인증 메일 재발송
           </button>
+          <button type="button" onclick="completeVerification()" class="ac-btn ac-btn-mint flex-1 py-3 text-base sm:text-lg">
+            ✅ 인증 완료 확인 및 입장
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-dashed border-[#E3D3B3] text-center text-[11px] text-[#8C6D53] leading-relaxed">
+          문의: seung02@korea.ac.kr / 02-3290-1098<br/>
+          (비밀번호 변경 및 계정 삭제 등)
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL 2: 새 꽃 심기 (리뷰 작성 - 최소 30자 제한) -->
-  <!-- ========================================== -->
+  <!-- MODAL 2: 새 꽃 심기 모달 (최소 30자 + 비속어 삭제 안내) -->
   <div id="plantModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="ac-card w-full sm:max-w-lg rounded-b-none sm:rounded-b-[26px] p-5 sm:p-7 relative max-h-[92dvh] overflow-y-auto">
       <button onclick="closeModal('plantModal')" class="absolute right-4 top-4 w-10 h-10 rounded-full bg-[#F2E8D5] hover:bg-[#E5D5B7] flex items-center justify-center font-bold text-[#4B331E]">✕</button>
@@ -540,27 +581,20 @@
       </div>
 
       <form onsubmit="handlePlantFlower(event)" class="space-y-4">
-        <!-- 1. 씨앗 선택 (4종) -->
         <div>
-          <label class="block font-ac text-sm text-[#4B331E] mb-2">1. 프로그램 느낌에 맞는 씨앗 고르기</label>
-          <div id="seedSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <!-- JS 렌더링 -->
-          </div>
+          <label class="block font-ac text-sm text-[#4B331E] mb-2">1. 프로그램에서 얻어간 씨앗 고르기 (8종)</label>
+          <div id="seedSelector" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
         </div>
 
-        <!-- 2. 만족도 별점 -->
         <div>
           <label class="block font-ac text-sm text-[#4B331E] mb-1">2. 프로그램 만족도</label>
-          <div id="starSelector" class="flex items-center gap-2 text-2xl">
-            <!-- JS 렌더링 -->
-          </div>
+          <div id="starSelector" class="flex items-center gap-2 text-2xl"></div>
         </div>
 
-        <!-- 3. 리뷰 본문 (최소 30자 이상 필수) -->
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="font-ac text-sm text-[#4B331E]">3. 학우들에게 전하는 후기 <span class="text-[#8B1E3F]">(최소 30자)</span></label>
-            <span id="charCountLabel" class="text-xs font-bold text-[#8B1E3F]">현재 0자 / 최소 30자</span>
+            <label class="font-ac text-sm text-[#4B331E]">3. 학우들에게 전하는 후기 <span class="text-[#9E6D11]">(최소 30자)</span></label>
+            <span id="charCountLabel" class="text-xs font-bold text-[#9E6D11]">현재 0자 / 최소 30자</span>
           </div>
 
           <textarea
@@ -571,13 +605,16 @@
             class="w-full bg-[#F9F3E6] border-2 border-[#D7C4A2] rounded-2xl p-3.5 leading-relaxed focus:outline-none focus:border-[#2D6A4F]"
           ></textarea>
 
-          <!-- 글자 수 진행 바 -->
           <div class="w-full h-2 bg-[#E9DEC8] rounded-full overflow-hidden mt-1.5">
-            <div id="charProgressBar" class="h-full bg-[#8B1E3F] transition-all duration-200" style="width: 0%;"></div>
+            <div id="charProgressBar" class="h-full bg-[#D99B26] transition-all duration-200" style="width: 0%;"></div>
           </div>
           <p id="charHelperText" class="text-xs text-[#8C6D53] mt-1">
-            앞으로 <strong id="remainingCharsCount" class="text-[#8B1E3F]">30</strong>자 더 작성하면 꽃을 심을 수 있어요!
+            앞으로 <strong id="remainingCharsCount" class="text-[#9E6D11]">30</strong>자 더 작성하면 꽃을 심을 수 있어요!
           </p>
+
+          <div class="mt-2.5 bg-[#FDF6E2] border border-[#E3C57E] rounded-xl px-3 py-2 text-[11px] sm:text-xs text-[#6B4E16] leading-relaxed">
+            ⚠️ <strong>후기 작성 안내:</strong> 비속어, 혐오·차별 표현, 개인정보 노출 등 부적절한 언어로 작성된 후기는 관리자 검토 후 <strong>삭제 조치</strong>될 수 있습니다.
+          </div>
         </div>
 
         <button type="submit" id="submitFlowerBtn" disabled class="ac-btn ac-btn-mint w-full py-3.5 text-base sm:text-lg flex items-center justify-center gap-2">
@@ -588,9 +625,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
-  <!-- MODAL 3: 꽃 상세 보기 (동물의 숲 대화창 리뷰) -->
-  <!-- ========================================== -->
+  <!-- MODAL 3: 꽃 상세 보기 모달 -->
   <div id="flowerDetailModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="w-full sm:max-w-md relative">
       <div class="flex justify-center -mb-8 relative z-10">
@@ -626,7 +661,7 @@
             <span id="modalWaterCount" class="bg-white text-[#2D6A4F] text-xs font-bold px-2.5 py-0.5 rounded-full">0</span>
           </button>
 
-          <button id="deleteFlowerBtn" onclick="deleteCurrentFlower()" class="hidden ac-btn ac-btn-cream px-4 py-3 text-sm text-red-600 hover:bg-red-50" title="내가 심은 꽃 지우기">
+          <button id="deleteFlowerBtn" onclick="deleteCurrentFlower()" class="hidden ac-btn ac-btn-cream px-4 py-3 text-sm text-[#9E6D11] hover:bg-[#FDF6E2]" title="내가 심은 꽃 지우기">
             🗑️
           </button>
         </div>
@@ -634,9 +669,7 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
   <!-- MODAL 4: 내가 심은 꽃 바구니 모달 -->
-  <!-- ========================================== -->
   <div id="myFlowersModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="ac-card w-full sm:max-w-lg rounded-b-none sm:rounded-b-[26px] p-5 sm:p-6 relative max-h-[85dvh] flex flex-col">
       <button onclick="closeModal('myFlowersModal')" class="absolute right-4 top-4 w-10 h-10 rounded-full bg-[#F2E8D5] hover:bg-[#E5D5B7] flex items-center justify-center font-bold text-[#4B331E]">✕</button>
@@ -649,13 +682,57 @@
         </div>
       </div>
 
-      <div id="myFlowersList" class="flex-1 overflow-y-auto space-y-3 pr-1">
-        <!-- JS 렌더링 -->
+      <div id="myFlowersList" class="flex-1 overflow-y-auto space-y-3 pr-1"></div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: 관리자 페이지 모달 -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="ac-card w-full sm:max-w-2xl rounded-b-none sm:rounded-b-[26px] p-5 sm:p-6 relative max-h-[88dvh] flex flex-col">
+      <button onclick="closeModal('adminModal')" class="absolute right-4 top-4 w-10 h-10 rounded-full bg-[#F2E8D5] hover:bg-[#E5D5B7] flex items-center justify-center font-bold text-[#4B331E]">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-4 pr-8">
+        <span class="text-3xl">🛡️</span>
+        <div>
+          <h3 class="font-ac text-xl sm:text-2xl text-[#4B331E]">SSC KU-GARDEN 관리자 페이지</h3>
+          <p class="text-xs text-[#8C6D53]">등록된 후기 꽃 현황 조회 및 부적절한 후기 관리</p>
+        </div>
+      </div>
+
+      <div id="adminAuthView" class="space-y-3 py-2">
+        <div class="bg-[#FDF6E2] border border-[#E3C57E] rounded-xl p-3 text-xs text-[#6B4E16]">
+          시스템에 등록된 관리자 이메일(@korea.ac.kr)로 로그인한 계정만 관리자 페이지를 열 수 있습니다.
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button type="button" onclick="unlockAdminPanel()" class="ac-btn ac-btn-amber px-5 py-2.5 text-sm">
+            관리자 권한 확인 및 열기
+          </button>
+        </div>
+        <p id="adminPinErr" class="hidden text-xs font-bold text-[#9E6D11]">⚠️ 등록된 관리자 계정이 아닙니다.</p>
+      </div>
+
+      <div id="adminPanelContent" class="hidden flex-1 overflow-y-auto space-y-4 pr-1">
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-[#F9F3E6] border-2 border-[#E3D3B3] rounded-2xl p-3">
+            <div class="text-xs text-[#8C6D53]">전체 꽃</div>
+            <div id="adminTotalFlowers" class="font-ac text-xl text-[#2D6A4F]">0</div>
+          </div>
+          <div class="bg-[#F9F3E6] border-2 border-[#E3D3B3] rounded-2xl p-3">
+            <div class="text-xs text-[#8C6D53]">누적 물방울</div>
+            <div id="adminTotalWaters" class="font-ac text-xl text-[#9E6D11]">0</div>
+          </div>
+          <div class="bg-[#F9F3E6] border-2 border-[#E3D3B3] rounded-2xl p-3">
+            <div class="text-xs text-[#8C6D53]">운영 텃밭</div>
+            <div class="font-ac text-xl text-[#4B331E]">10곳</div>
+          </div>
+        </div>
+
+        <div id="adminFlowersList" class="space-y-2.5"></div>
       </div>
     </div>
   </div>
 
-  <!-- 토스트 알림 -->
+  <!-- 토스트 배너 -->
   <div id="toastBanner" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden w-[92%] max-w-md">
     <div class="wood-sign px-5 py-3 text-sm sm:text-base font-ac flex items-center justify-center gap-2 shadow-xl text-center">
       <span id="toastIcon">🌱</span>
@@ -663,12 +740,61 @@
     </div>
   </div>
 
-  <script>
-    // ==========================================
-    // 1. 기본 데이터 (10개 프로그램 텃밭 & 4종 씨앗)
-    // ==========================================
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      updateDoc,
+      increment,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBN6G7IX5anf3aI8hG0xPJ4Ra6dfFXvxcM",
+      authDomain: "ssc-ku-garden.firebaseapp.com",
+      projectId: "ssc-ku-garden",
+      storageBucket: "ssc-ku-garden.firebasestorage.app",
+      messagingSenderId: "536311976610",
+      appId: "1:536311976610:web:c5422ed65c2a2d08c0bdfb",
+      measurementId: "G-VD2FHEJEEN"
+    };
+
+    let auth = null;
+    let db = null;
+    let firestoreOnline = false;
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    } catch (e) {
+      console.warn("Firebase initialization fallback:", e);
+    }
+
     const MIN_REVIEW_LENGTH = 30;
-    const TOTAL_SLOTS_PER_GARDEN = 12;
+    const SLOTS_PER_ZONE = 12;
+
+    const DEFAULT_ADMIN_EMAILS = ["ssctigerssc@korea.ac.kr"];
+    const NO_EMAIL_VERIFY_ADMIN_EMAILS = ["ssctigerssc@korea.ac.kr"];
+
+    let registeredAdminEmails = [...DEFAULT_ADMIN_EMAILS];
+    const MAX_ADMIN_ATTEMPTS = 5;
+    const ADMIN_LOCK_MS = 5 * 60 * 1000;
 
     const GARDENS = [
       { id: 1, name: "성장의 꽃밭", program: "자기소개서 컨설팅", icon: "🌱", desc: "나만의 강점과 경험을 매력적인 문장으로 피워내는 1:1 자소서 코칭 텃밭입니다." },
@@ -686,124 +812,111 @@
     const SEEDS = [
       { id: "tulip", emoji: "🌷", name: "튤립", meaning: "실무꿀팁" },
       { id: "sunflower", emoji: "🌻", name: "해바라기", meaning: "자신감상승" },
-      { id: "daisy", emoji: "🌼", name: "데이지", meaning: "친절멘토링" },
-      { id: "clover", emoji: "🍀", name: "네잎클로버", meaning: "취업성공" }
+      { id: "clover", emoji: "🍀", name: "네잎클로버", meaning: "취업성공" },
+      { id: "hibiscus", emoji: "🌺", name: "히비스커스", meaning: "동기부여" },
+      { id: "rose", emoji: "🌹", name: "장미", meaning: "직무이해" },
+      { id: "daisy", emoji: "🌼", name: "데이지", meaning: "경험정리" },
+      { id: "lavender", emoji: "🪻", name: "라벤더", meaning: "현직이해도" },
+      { id: "cherry", emoji: "🌸", name: "벚꽃", meaning: "시야확장" }
     ];
 
-    // 모든 샘플 후기 역시 30자 이상으로 작성됨
     const INITIAL_FLOWERS = [
-      {
-        id: "f_101", gardenId: 1, slotIndex: 0, seedId: "tulip", stars: 5,
-        authorId: "sample1", authorNickname: "안암새싹", authorMajor: "22학번 국어국문학과",
-        text: "막막했던 첫 문장을 컨설턴트님과 함께 다듬고 나서 드디어 첫 서류 합격을 맛봤어요! 경험 정리가 안 되시는 분들 꼭 신청해 보세요.",
-        waters: 16, date: "2026.12.02"
-      },
-      {
-        id: "f_102", gardenId: 1, slotIndex: 2, seedId: "daisy", stars: 5,
-        authorId: "sample2", authorNickname: "호연지기", authorMajor: "21학번 행정학과",
-        text: "제 경험이 보잘것없다고 생각했는데 직무 역량과 자연스럽게 연결해 주셔서 큰 힘이 되었습니다. 다음 단계도 꼭 참여하려고 합니다!",
-        waters: 11, date: "2026.12.05"
-      },
-      {
-        id: "f_103", gardenId: 1, slotIndex: 5, seedId: "clover", stars: 5,
-        authorId: "sample13", authorNickname: "민족고대", authorMajor: "23학번 사회학과",
-        text: "지원 직무 키워드를 어떻게 녹여내야 하는지 구체적인 예시와 함께 알려주셔서 자소서 작성 속도가 훨씬 빨라졌습니다!",
-        waters: 9, date: "2026.12.08"
-      },
-      {
-        id: "f_201", gardenId: 2, slotIndex: 1, seedId: "sunflower", stars: 5,
-        authorId: "sample3", authorNickname: "면접왕호랑이", authorMajor: "21학번 전기전자공학부",
-        text: "모의면접 녹화본을 같이 보면서 시선 처리랑 답변 두괄식 구조를 교정받았어요. 실제 면접장에서 훨씬 덜 떨 수 있었습니다!",
-        waters: 19, date: "2026.12.03"
-      },
-      {
-        id: "f_202", gardenId: 2, slotIndex: 4, seedId: "clover", stars: 5,
-        authorId: "sample4", authorNickname: "크림슨꽃", authorMajor: "22학번 경제학과",
-        text: "예상치 못한 꼬리질문에 논리적으로 대비하는 방법을 제대로 배웠습니다. 면접 앞두고 계신 학우분들께 진심으로 추천합니다!",
-        waters: 12, date: "2026.12.07"
-      },
-      {
-        id: "f_301", gardenId: 3, slotIndex: 0, seedId: "daisy", stars: 5,
-        authorId: "sample5", authorNickname: "꿈꾸는고래", authorMajor: "20학번 경영학과",
-        text: "취업 준비 방향을 못 잡고 방황했는데, 제 성향과 강점에 맞춘 로드맵을 함께 짜주셔서 마음이 한결 든든해졌어요.",
-        waters: 15, date: "2026.12.01"
-      },
-      {
-        id: "f_302", gardenId: 3, slotIndex: 6, seedId: "tulip", stars: 5,
-        authorId: "sample14", authorNickname: "성북천산책", authorMajor: "22학번 컴퓨터학과",
-        text: "이력서부터 포트폴리오 구성까지 1:1로 세심하게 피드백해 주셔서 서류 완성도가 눈에 띄게 좋아졌습니다. 감사합니다!",
-        waters: 10, date: "2026.12.06"
-      },
-      {
-        id: "f_401", gardenId: 4, slotIndex: 2, seedId: "tulip", stars: 5,
-        authorId: "sample6", authorNickname: "데이터요정", authorMajor: "22학번 통계학과",
-        text: "채용공고만 봐서는 알기 어려웠던 실제 부서 업무 프로세스와 필요 역량을 체계적으로 이해할 수 있는 알찬 시간이었습니다!",
-        waters: 14, date: "2026.12.04"
-      },
-      {
-        id: "f_501", gardenId: 5, slotIndex: 1, seedId: "sunflower", stars: 5,
-        authorId: "sample7", authorNickname: "글로벌타이거", authorMajor: "21학번 국제학부",
-        text: "영문 레쥬메 액션 동사 활용법부터 외국계 기업 특유의 컬처핏 인터뷰 전략까지 실전에 바로 쓸 수 있는 꿀팁을 얻었어요.",
-        waters: 10, date: "2026.12.06"
-      },
-      {
-        id: "f_601", gardenId: 6, slotIndex: 3, seedId: "daisy", stars: 5,
-        authorId: "sample8", authorNickname: "궁금한학우", authorMajor: "23학번 심리학부",
-        text: "현직자분께 평소 궁금했던 직무 현실과 팀 분위기를 솔직하게 여쭤볼 수 있어서 진로 결정에 큰 도움이 되었습니다.",
-        waters: 11, date: "2026.12.05"
-      },
-      {
-        id: "f_701", gardenId: 7, slotIndex: 0, seedId: "clover", stars: 5,
-        authorId: "sample9", authorNickname: "후배사랑", authorMajor: "22학번 미디어학부",
-        text: "작년에 저랑 똑같은 고민을 하셨던 선배님 이야기를 직접 들으니 저도 해낼 수 있다는 용기와 확신이 생겼습니다!",
-        waters: 17, date: "2026.12.08"
-      },
-      {
-        id: "f_801", gardenId: 8, slotIndex: 1, seedId: "clover", stars: 5,
-        authorId: "sample10", authorNickname: "함께도약", authorMajor: "21학번 기계공학부",
-        text: "혼자 준비하면 지치기 쉬운데 현직 교우 선배님이 매주 과제 피드백을 꼼꼼히 해주셔서 끝까지 포기하지 않고 완주했습니다!",
-        waters: 22, date: "2026.12.09"
-      },
-      {
-        id: "f_901", gardenId: 9, slotIndex: 2, seedId: "daisy", stars: 5,
-        authorId: "sample11", authorNickname: "새내기탐험가", authorMajor: "24학번 바이오시스템의과학부",
-        text: "저학년이라 취업 준비가 막연했는데, 지금 학기에 어떤 활동부터 시작하면 좋을지 명확하게 감을 잡을 수 있었어요!",
-        waters: 8, date: "2026.12.04"
-      },
-      {
-        id: "f_1001", gardenId: 10, slotIndex: 0, seedId: "sunflower", stars: 5,
-        authorId: "sample12", authorNickname: "따뜻한코코아", authorMajor: "22학번 교육학과",
-        text: "교우 선배님께서 제 이력서를 보시며 진심으로 응원해 주셔서 큰 위로를 받았습니다. 후배들을 아끼는 마음이 느껴졌어요!",
-        waters: 15, date: "2026.12.10"
-      }
+      { id: "f_101", gardenId: 1, slotIndex: 0, seedId: "tulip", stars: 5, authorId: "sample1", authorNickname: "안암새싹", authorMajor: "22학번 국어국문학과", text: "막막했던 첫 문장을 컨설턴트님과 함께 다듬고 나서 드디어 첫 서류 합격을 맛봤어요! 경험 정리가 안 되시는 분들 꼭 신청해 보세요.", waters: 16, date: "2026.12.02", isSample: true },
+      { id: "f_102", gardenId: 1, slotIndex: 1, seedId: "daisy", stars: 5, authorId: "sample2", authorNickname: "호연지기", authorMajor: "21학번 행정학과", text: "제 경험이 보잘것없다고 생각했는데 직무 역량과 자연스럽게 연결해 주셔서 큰 힘이 되었습니다. 다음 단계도 꼭 참여하려고 합니다!", waters: 11, date: "2026.12.05", isSample: true },
+      { id: "f_103", gardenId: 1, slotIndex: 2, seedId: "clover", stars: 5, authorId: "sample13", authorNickname: "민족고대", authorMajor: "23학번 사회학과", text: "지원 직무 키워드를 어떻게 녹여내야 하는지 구체적인 예시와 함께 알려주셔서 자소서 작성 속도가 훨씬 빨라졌습니다!", waters: 9, date: "2026.12.08", isSample: true },
+      { id: "f_104", gardenId: 1, slotIndex: 3, seedId: "rose", stars: 5, authorId: "sample15", authorNickname: "문과생화이팅", authorMajor: "22학번 사학과", text: "직무가 요구하는 핵심 역량과 제 프로젝트 경험을 어떻게 매칭해야 하는지 명확히 알 수 있어서 문단 구성이 훨씬 탄탄해졌어요.", waters: 13, date: "2026.12.08", isSample: true },
+      { id: "f_105", gardenId: 1, slotIndex: 4, seedId: "hibiscus", stars: 5, authorId: "sample16", authorNickname: "백양로바람", authorMajor: "21학번 경제학과", text: "지쳐 있던 취업 준비에 다시 불을 지펴준 컨설팅이었어요! 피드백을 반영해 초안을 고칠 때마다 글이 살아나는 게 느껴졌습니다.", waters: 14, date: "2026.12.09", isSample: true },
+      { id: "f_106", gardenId: 1, slotIndex: 5, seedId: "cherry", stars: 5, authorId: "sample17", authorNickname: "시야트인", authorMajor: "23학번 영어영문학과", text: "혼자 쓸 때는 보이지 않던 강점과 새로운 지원 직무 가능성까지 넓게 봐주셔서 자소서 방향을 훨씬 입체적으로 잡았습니다.", waters: 8, date: "2026.12.09", isSample: true },
+      { id: "f_107", gardenId: 1, slotIndex: 6, seedId: "lavender", stars: 5, authorId: "sample18", authorNickname: "현직눈높이", authorMajor: "22학번 정치외교학과", text: "현직 실무 관점에서 어떤 에피소드가 설득력을 갖는지 짚어주셔서 피상적인 수식어를 덜어내고 실질적인 성과를 담을 수 있었어요.", waters: 12, date: "2026.12.10", isSample: true },
+      { id: "f_108", gardenId: 1, slotIndex: 7, seedId: "sunflower", stars: 5, authorId: "sample19", authorNickname: "해맑은호랑이", authorMajor: "20학번 경영학과", text: "소심하게 썼던 문장들을 당당하게 바꿔주셔서 제 경험에 대한 자신감이 크게 올라갔어요. 수정본을 보며 뿌듯함이 컸습니다!", waters: 15, date: "2026.12.10", isSample: true },
+      { id: "f_109", gardenId: 1, slotIndex: 8, seedId: "tulip", stars: 5, authorId: "sample20", authorNickname: "소문제장인", authorMajor: "22학번 미디어학부", text: "소제목 뽑는 요령과 첫 문장 훅을 잡는 실무 팁이 정말 유용했어요. 서류 검토할 때 바로 써먹을 수 있는 노하우가 가득합니다.", waters: 10, date: "2026.12.10", isSample: true },
+      { id: "f_110", gardenId: 1, slotIndex: 9, seedId: "daisy", stars: 5, authorId: "sample21", authorNickname: "기억조각가", authorMajor: "23학번 심리학부", text: "동아리, 알바, 수업 과제로 흩어져 있던 기억들을 한 줄 스토리로 정리해 주셔서 자기소개서 전체 흐름이 매끄럽게 이어졌어요.", waters: 9, date: "2026.12.11", isSample: true },
+      { id: "f_111", gardenId: 1, slotIndex: 10, seedId: "clover", stars: 5, authorId: "sample22", authorNickname: "합격기원단", authorMajor: "21학번 산업경영공학부", text: "컨설팅 받은 자소서로 제출한 기업에서 서류 합격을 받았어요! 핵심만 짚어주신 코칭 덕분에 짧은 시간에도 완성도를 높일 수 있었습니다.", waters: 18, date: "2026.12.11", isSample: true },
+      { id: "f_112", gardenId: 1, slotIndex: 11, seedId: "hibiscus", stars: 5, authorId: "sample23", authorNickname: "꾸준함이답", authorMajor: "22학번 통계학과", text: "막연하게 미루던 자소서 작성을 구체적인 할 일 단위로 쪼개주셔서 오늘부터 바로 한 문단씩 써 내려갈 힘을 얻었습니다!", waters: 7, date: "2026.12.11", isSample: true },
+      { id: "f_113", gardenId: 1, slotIndex: 12, seedId: "rose", stars: 5, authorId: "sample24", authorNickname: "직무탐구자", authorMajor: "23학번 융합에너지공학과", text: "두 번째 구역 첫 칸에 남겨보는 후기예요! 직무별 우대 역량을 어떻게 문장으로 풀어내야 하는지 이해도가 확 높아졌습니다.", waters: 6, date: "2026.12.11", isSample: true },
+      { id: "f_114", gardenId: 1, slotIndex: 13, seedId: "lavender", stars: 5, authorId: "sample25", authorNickname: "현장감각업", authorMajor: "21학번 신소재공학부", text: "실제 현업에서 중요하게 보는 문제 해결 과정을 강조하도록 조언해 주셔서 기술과 경험의 연결고리가 훨씬 선명해졌습니다.", waters: 8, date: "2026.12.11", isSample: true },
+      { id: "f_115", gardenId: 1, slotIndex: 14, seedId: "cherry", stars: 5, authorId: "sample26", authorNickname: "넓은정원사", authorMajor: "22학번 독어독문학과", text: "한 가지 직무만 고집하다가 제 강점이 통할 수 있는 인접 직무까지 시야를 넓히게 되었어요. 정말 값진 상담이었습니다!", waters: 11, date: "2026.12.11", isSample: true },
+      { id: "f_201", gardenId: 2, slotIndex: 1, seedId: "sunflower", stars: 5, authorId: "sample3", authorNickname: "면접왕호랑이", authorMajor: "21학번 전기전자공학부", text: "모의면접 녹화본을 같이 보면서 시선 처리랑 답변 두괄식 구조를 교정받았어요. 실제 면접장에서 훨씬 덜 떨 수 있었습니다!", waters: 19, date: "2026.12.03", isSample: true },
+      { id: "f_202", gardenId: 2, slotIndex: 4, seedId: "clover", stars: 5, authorId: "sample4", authorNickname: "황금꽃잎", authorMajor: "22학번 경제학과", text: "예상치 못한 꼬리질문에 논리적으로 대비하는 방법을 제대로 배웠습니다. 면접 앞두고 계신 학우분들께 진심으로 추천합니다!", waters: 12, date: "2026.12.07", isSample: true },
+      { id: "f_301", gardenId: 3, slotIndex: 0, seedId: "daisy", stars: 5, authorId: "sample5", authorNickname: "꿈꾸는고래", authorMajor: "20학번 경영학과", text: "취업 준비 방향을 못 잡고 방황했는데, 제 성향과 강점에 맞춘 로드맵을 함께 짜주셔서 마음이 한결 든든해졌어요.", waters: 15, date: "2026.12.01", isSample: true },
+      { id: "f_401", gardenId: 4, slotIndex: 2, seedId: "tulip", stars: 5, authorId: "sample6", authorNickname: "데이터요정", authorMajor: "22학번 통계학과", text: "채용공고만 봐서는 알기 어려웠던 실제 부서 업무 프로세스와 필요 역량을 체계적으로 이해할 수 있는 알찬 시간이었습니다!", waters: 14, date: "2026.12.04", isSample: true },
+      { id: "f_501", gardenId: 5, slotIndex: 1, seedId: "sunflower", stars: 5, authorId: "sample7", authorNickname: "글로벌타이거", authorMajor: "21학번 국제학부", text: "영문 레쥬메 액션 동사 활용법부터 외국계 기업 특유의 컬처핏 인터뷰 전략까지 실전에 바로 쓸 수 있는 꿀팁을 얻었어요.", waters: 10, date: "2026.12.06", isSample: true },
+      { id: "f_601", gardenId: 6, slotIndex: 3, seedId: "lavender", stars: 5, authorId: "sample8", authorNickname: "궁금한학우", authorMajor: "23학번 심리학부", text: "현직자분께 평소 궁금했던 직무 현실과 팀 분위기를 솔직하게 여쭤볼 수 있어서 진로 결정에 큰 도움이 되었습니다.", waters: 11, date: "2026.12.05", isSample: true },
+      { id: "f_701", gardenId: 7, slotIndex: 0, seedId: "clover", stars: 5, authorId: "sample9", authorNickname: "후배사랑", authorMajor: "22학번 미디어학부", text: "작년에 저랑 똑같은 고민을 하셨던 선배님 이야기를 직접 들으니 저도 해낼 수 있다는 용기와 확신이 생겼습니다!", waters: 17, date: "2026.12.08", isSample: true },
+      { id: "f_801", gardenId: 8, slotIndex: 1, seedId: "clover", stars: 5, authorId: "sample10", authorNickname: "함께도약", authorMajor: "21학번 기계공학부", text: "혼자 준비하면 지치기 쉬운데 현직 교우 선배님이 매주 과제 피드백을 꼼꼼히 해주셔서 끝까지 포기하지 않고 완주했습니다!", waters: 22, date: "2026.12.09", isSample: true },
+      { id: "f_901", gardenId: 9, slotIndex: 2, seedId: "cherry", stars: 5, authorId: "sample11", authorNickname: "새내기탐험가", authorMajor: "24학번 바이오시스템의과학부", text: "저학년이라 취업 준비가 막연했는데, 지금 학기에 어떤 활동부터 시작하면 좋을지 명확하게 감을 잡을 수 있었어요!", waters: 8, date: "2026.12.04", isSample: true },
+      { id: "f_1001", gardenId: 10, slotIndex: 0, seedId: "hibiscus", stars: 5, authorId: "sample12", authorNickname: "따뜻한코코아", authorMajor: "22학번 교육학과", text: "교우 선배님께서 제 이력서를 보시며 진심으로 응원해 주셔서 큰 위로를 받았습니다. 후배들을 아끼는 마음이 느껴졌어요!", waters: 15, date: "2026.12.10", isSample: true }
     ];
 
-    // ==========================================
-    // 2. 상태 관리
-    // ==========================================
-    let currentUser = JSON.parse(localStorage.getItem("ssc_kugarden_user_v2")) || null;
-    let flowers = JSON.parse(localStorage.getItem("ssc_kugarden_flowers_v2")) || INITIAL_FLOWERS;
-    let wateredIds = JSON.parse(localStorage.getItem("ssc_kugarden_watered_v2")) || [];
+    let currentUser = null;
+    let flowers = [...INITIAL_FLOWERS];
+    let wateredIds = [];
     let currentGardenId = null;
+    let currentZoneIndex = 0;
     let selectedFlowerId = null;
     let targetSlotIndex = null;
     let soundEnabled = true;
 
     let pendingAuthData = null;
-    let pendingVerifyCode = "";
-
     let formSeedId = "tulip";
     let formStars = 5;
+    let adminUnlocked = false;
+    let adminFailedAttempts = 0;
+    let adminLockedUntil = 0;
 
-    function saveState() {
-      localStorage.setItem("ssc_kugarden_user_v2", JSON.stringify(currentUser));
-      localStorage.setItem("ssc_kugarden_flowers_v2", JSON.stringify(flowers));
-      localStorage.setItem("ssc_kugarden_watered_v2", JSON.stringify(wateredIds));
+    const PROFILE_STORAGE_KEY = "ssc_kugarden_profiles_v1";
+
+    function loadSavedProfiles() {
+      try {
+        return JSON.parse(localStorage.getItem(PROFILE_STORAGE_KEY)) || {};
+      } catch (_) {
+        return {};
+      }
     }
 
-    // ==========================================
-    // 3. 효과음 (Web Audio API)
-    // ==========================================
+    function saveFixedProfile(email, major, nickname) {
+      if (!email) return;
+      const key = email.trim().toLowerCase();
+      const profiles = loadSavedProfiles();
+      if (!profiles[key]) {
+        profiles[key] = {
+          major: (major || "").trim() || "고려대학교 학우",
+          nickname: (nickname || "").trim() || key.split("@")[0]
+        };
+        try {
+          localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profiles));
+        } catch (_) {}
+      }
+      return profiles[key];
+    }
+
+    function getFixedProfile(email) {
+      if (!email) return null;
+      const profiles = loadSavedProfiles();
+      return profiles[email.trim().toLowerCase()] || null;
+    }
+
+    try {
+      currentUser = JSON.parse(localStorage.getItem("ssc_kugarden_user_v2")) || null;
+      const savedFlowers = JSON.parse(localStorage.getItem("ssc_kugarden_flowers_v2"));
+      if (Array.isArray(savedFlowers) && savedFlowers.length > 0) flowers = savedFlowers;
+      wateredIds = JSON.parse(localStorage.getItem("ssc_kugarden_watered_v2")) || [];
+    } catch (_) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem("ssc_kugarden_user_v2", JSON.stringify(currentUser));
+        localStorage.setItem("ssc_kugarden_flowers_v2", JSON.stringify(flowers));
+        localStorage.setItem("ssc_kugarden_watered_v2", JSON.stringify(wateredIds));
+      } catch (_) {}
+    }
+
+    function updateSyncBadge() {
+      const el = document.getElementById("firebaseSyncBadge");
+      if (!el) return;
+      el.textContent = firestoreOnline ? "☁️ Firestore 연동됨" : "🌿 정원 준비 중";
+    }
+
     let audioCtx = null;
     function playSound(type) {
       if (!soundEnabled) return;
@@ -846,7 +959,7 @@
             o.stop(now + idx * 0.06 + 0.24);
           });
         }
-      } catch (e) {}
+      } catch (_) {}
     }
 
     function toggleSound() {
@@ -856,21 +969,49 @@
       showToast(soundEnabled ? "효과음이 켜졌습니다! 🎵" : "효과음이 꺼졌습니다.", "🔔");
     }
 
-    // ==========================================
-    // 4. 고려대(@korea.ac.kr) 2단계 인증 로그인
-    // ==========================================
+    function isCurrentUserAdmin() {
+      const email = (currentUser?.email || auth?.currentUser?.email || "").toLowerCase();
+      const adminList = new Set([
+        ...DEFAULT_ADMIN_EMAILS.map(e => e.toLowerCase()),
+        ...registeredAdminEmails.map(e => e.toLowerCase())
+      ]);
+      if (!email || !adminList.has(email)) return false;
+
+      if (NO_EMAIL_VERIFY_ADMIN_EMAILS.includes(email)) {
+        return Boolean(currentUser?.verified || auth?.currentUser);
+      }
+
+      return Boolean(currentUser?.verified || auth?.currentUser?.emailVerified);
+    }
+
+    function updateAdminNavVisibility() {
+      const adminBtn = document.getElementById("adminNavBtn");
+      if (!adminBtn) return;
+
+      if (isCurrentUserAdmin()) {
+        adminBtn.classList.remove("hidden");
+        adminBtn.classList.add("flex");
+      } else {
+        adminBtn.classList.add("hidden");
+        adminBtn.classList.remove("flex");
+        resetAdminModalState();
+      }
+    }
+
     function renderAuthArea() {
       const authArea = document.getElementById("authArea");
       const myCountBadge = document.getElementById("myFlowerCountBadge");
 
-      if (currentUser) {
-        const myFlowers = flowers.filter(f => f.authorId === currentUser.id);
+      if (currentUser && currentUser.verified) {
+        const myFlowers = flowers.filter(f => f.authorId === currentUser.id || (currentUser.email && f.authorEmail === currentUser.email));
         myCountBadge.textContent = myFlowers.length;
+
+        const badgeText = currentUser.isAdminBypass ? "🛡️ 관리자 로그인" : "✅ 고려대 인증";
 
         authArea.innerHTML = `
           <div class="flex items-center gap-1.5">
             <div class="bg-[#EBF3E8] border-2 border-[#2D6A4F] rounded-full px-2.5 sm:px-3 py-1.5 flex items-center gap-1.5">
-              <span class="text-[11px] bg-[#8B1E3F] text-white px-1.5 py-0.5 rounded-full font-bold">✅ 고려대 인증완료</span>
+              <span class="text-[11px] bg-[#2D6A4F] text-white px-1.5 py-0.5 rounded-full font-bold">${badgeText}</span>
               <span class="text-xs sm:text-sm font-bold text-[#2D6A4F]">${escapeHtml(currentUser.nickname)}</span>
             </div>
             <button onclick="handleLogout()" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs">
@@ -881,25 +1022,45 @@
       } else {
         myCountBadge.textContent = "0";
         authArea.innerHTML = `
-          <button onclick="openLoginModal()" class="ac-btn ac-btn-crimson px-3.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
+          <button onclick="openLoginModal()" class="ac-btn ac-btn-amber px-3.5 sm:px-4 py-2 text-xs sm:text-sm flex items-center gap-1.5">
             <span>🐯</span>
-            <span>고려대 학생 인증 로그인</span>
+            <span>고려대 학생 인증</span>
           </button>
         `;
       }
+
+      updateAdminNavVisibility();
     }
 
     function openLoginModal() {
       playSound("pop");
       backToStep1();
       document.getElementById("emailErrorMsg").classList.add("hidden");
+      document.getElementById("existingEmailErrorMsg").classList.add("hidden");
       document.getElementById("loginModal").classList.remove("hidden");
     }
 
-    function sendVerificationCode() {
+    function openExistingLoginView() {
+      playSound("pop");
+      document.getElementById("authStep1").classList.add("hidden");
+      document.getElementById("authStep2").classList.add("hidden");
+      document.getElementById("existingEmailErrorMsg").classList.add("hidden");
+      document.getElementById("existingEmailInput").value = document.getElementById("kuEmailInput").value.trim();
+      document.getElementById("existingPasswordInput").value = "";
+      document.getElementById("authExistingLogin").classList.remove("hidden");
+    }
+
+    function showAuthStep2Message(msg) {
+      const box = document.getElementById("authStep2Status");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    async function sendVerificationCode() {
       const email = document.getElementById("kuEmailInput").value.trim().toLowerCase();
-      const major = document.getElementById("kuMajorInput").value.trim();
-      const nickname = document.getElementById("kuNicknameInput").value.trim();
+      const password = document.getElementById("kuPasswordInput").value;
+      const major = document.getElementById("kuMajorInput").value.trim() || "고려대학교 학우";
+      const nickname = document.getElementById("kuNicknameInput").value.trim() || email.split("@")[0];
       const errEl = document.getElementById("emailErrorMsg");
 
       if (!email.endsWith("@korea.ac.kr") || email.length <= "@korea.ac.kr".length) {
@@ -907,78 +1068,208 @@
         playSound("pop");
         return;
       }
-      if (!major || !nickname) {
-        showToast("학번/학과와 정원 닉네임을 모두 입력해 주세요!", "✏️");
+      if (!password || password.length < 6) {
+        showToast("비밀번호(6자 이상)를 입력해 주세요!", "🔑");
         return;
       }
 
       errEl.classList.add("hidden");
-      pendingVerifyCode = String(Math.floor(100000 + Math.random() * 900000));
-      pendingAuthData = { email, major, nickname };
+      document.getElementById("authStep2Status").classList.add("hidden");
 
-      document.getElementById("sentToEmailText").textContent = email;
-      document.getElementById("generatedCodeDisplay").textContent = pendingVerifyCode;
-      document.getElementById("verifyCodeInput").value = "";
-      document.getElementById("codeErrorMsg").classList.add("hidden");
+      const existingProfile = getFixedProfile(email);
+      const finalMajor = existingProfile ? existingProfile.major : major;
+      const finalNickname = existingProfile ? existingProfile.nickname : nickname;
 
-      document.getElementById("authStep1").classList.add("hidden");
-      document.getElementById("authStep2").classList.remove("hidden");
-      playSound("water");
+      try {
+        let userObj = null;
+        try {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          userObj = cred.user;
+        } catch (createErr) {
+          if (createErr.code === "auth/email-already-in-use") {
+            const loginCred = await signInWithEmailAndPassword(auth, email, password);
+            userObj = loginCred.user;
+          } else {
+            throw createErr;
+          }
+        }
+
+        await userObj.reload();
+        if (!userObj.emailVerified) {
+          await sendEmailVerification(userObj);
+        }
+
+        pendingAuthData = { email, major: finalMajor, nickname: finalNickname };
+        document.getElementById("sentToEmailText").textContent = email;
+        document.getElementById("authStep1").classList.add("hidden");
+        document.getElementById("authExistingLogin").classList.add("hidden");
+        document.getElementById("authStep2").classList.remove("hidden");
+
+        if (userObj.emailVerified) {
+          showAuthStep2Message("이미 메일 인증이 완료된 계정입니다! [인증 완료 확인 및 입장]을 눌러 바로 입장하세요.");
+        } else {
+          showAuthStep2Message("인증 메일을 발송했습니다. 메일함(스팸함 포함)에서 링크를 클릭한 뒤 [인증 완료 확인 및 입장]을 눌러주세요.");
+        }
+        playSound("water");
+      } catch (err) {
+        console.error("인증 메일 발송 오류:", err);
+        showToast("인증 메일 발송 중 오류가 발생했습니다. Firebase 설정을 확인해 주세요.", "⚠️");
+      }
+    }
+
+    async function loginExistingKuAccount() {
+      const email = document.getElementById("existingEmailInput").value.trim().toLowerCase();
+      const password = document.getElementById("existingPasswordInput").value;
+      const errEl = document.getElementById("existingEmailErrorMsg");
+
+      if (!email.endsWith("@korea.ac.kr") || email.length <= "@korea.ac.kr".length) {
+        errEl.classList.remove("hidden");
+        playSound("pop");
+        return;
+      }
+      if (!password) {
+        showToast("비밀번호를 입력해 주세요!", "🔑");
+        return;
+      }
+
+      errEl.classList.add("hidden");
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        await cred.user.reload();
+
+        const fixedProfile = getFixedProfile(email) || {
+          major: "고려대학교 학우",
+          nickname: email.split("@")[0]
+        };
+        pendingAuthData = { email, major: fixedProfile.major, nickname: fixedProfile.nickname };
+
+        const skipEmailVerify = NO_EMAIL_VERIFY_ADMIN_EMAILS.includes(email);
+
+        if (cred.user.emailVerified || skipEmailVerify) {
+          saveFixedProfile(email, fixedProfile.major, fixedProfile.nickname);
+          currentUser = {
+            id: "ku_" + email,
+            email,
+            major: fixedProfile.major,
+            nickname: fixedProfile.nickname,
+            verified: true,
+            isAdminBypass: skipEmailVerify
+          };
+          saveState();
+          closeModal("loginModal");
+          renderAuthArea();
+          playSound("bloom");
+          showToast(
+            skipEmailVerify
+              ? `관리자 계정 로그인 완료! 환영합니다, ${fixedProfile.nickname}님 🛡️`
+              : `로그인 완료! 환영합니다, ${fixedProfile.nickname}님 🌱`,
+            skipEmailVerify ? "🛡️" : "🎉"
+          );
+        } else {
+          await sendEmailVerification(cred.user);
+          document.getElementById("sentToEmailText").textContent = email;
+          document.getElementById("authStep1").classList.add("hidden");
+          document.getElementById("authExistingLogin").classList.add("hidden");
+          document.getElementById("authStep2").classList.remove("hidden");
+          showAuthStep2Message("아직 메일 인증 전이라 인증 메일을 다시 보냈습니다. 메일 링크 클릭 후 [인증 완료 확인 및 입장]을 눌러주세요.");
+        }
+      } catch (err) {
+        showToast("이메일 또는 비밀번호를 다시 확인해 주세요.", "⚠️");
+      }
+    }
+
+    async function resendVerificationEmail() {
+      const targetUser = auth?.currentUser;
+      if (!targetUser) {
+        showToast("먼저 이전 화면에서 이메일과 비밀번호를 입력해 주세요.", "✉️");
+        return;
+      }
+      try {
+        await targetUser.reload();
+        if (targetUser.emailVerified) {
+          showAuthStep2Message("이미 메일 인증이 완료되었습니다! [인증 완료 확인 및 입장]을 눌러주세요.");
+          return;
+        }
+        await sendEmailVerification(targetUser);
+        showAuthStep2Message("인증 메일을 다시 보냈습니다. 받은편지함과 스팸함을 확인해 주세요.");
+        playSound("water");
+      } catch (err) {
+        showToast("인증 메일 재발송에 실패했습니다. 잠시 후 다시 시도해 주세요.", "⚠️");
+      }
     }
 
     function backToStep1() {
       document.getElementById("authStep2").classList.add("hidden");
+      document.getElementById("authExistingLogin").classList.add("hidden");
       document.getElementById("authStep1").classList.remove("hidden");
+      document.getElementById("authStep2Status").classList.add("hidden");
     }
 
-    function completeVerification() {
-      const inputCode = document.getElementById("verifyCodeInput").value.trim();
-      const codeErr = document.getElementById("codeErrorMsg");
-
-      if (inputCode !== pendingVerifyCode || !pendingAuthData) {
-        codeErr.classList.remove("hidden");
+    async function completeVerification() {
+      const fbUser = auth?.currentUser;
+      if (!fbUser) {
+        showAuthStep2Message("로그인 세션이 만료되었습니다. [이전]을 눌러 다시 시도해 주세요.");
         playSound("pop");
         return;
       }
 
-      currentUser = {
-        id: "ku_" + pendingAuthData.email,
-        email: pendingAuthData.email,
-        major: pendingAuthData.major,
-        nickname: pendingAuthData.nickname,
-        verified: true
-      };
+      try {
+        await fbUser.reload();
+        if (fbUser.emailVerified !== true) {
+          showAuthStep2Message("아직 이메일 인증이 완료되지 않았습니다. 학교 메일함(또는 스팸함)의 인증 링크를 클릭한 뒤 다시 눌러주세요.");
+          playSound("pop");
+          return;
+        }
 
-      saveState();
-      closeModal("loginModal");
-      renderAuthArea();
-      playSound("bloom");
-      showToast(`고려대 학생 인증 완료! 환영합니다, ${currentUser.nickname}님 🌱`, "🎉");
+        const email = (fbUser.email || pendingAuthData?.email || "").toLowerCase();
+        const fixedProfile = saveFixedProfile(
+          email,
+          pendingAuthData?.major || currentUser?.major || "고려대학교 학우",
+          pendingAuthData?.nickname || currentUser?.nickname || email.split("@")[0]
+        );
 
-      document.getElementById("guideMessage").innerHTML =
-        `<strong>✅ ${escapeHtml(currentUser.nickname)}</strong>님(@korea.ac.kr 인증완료) 반가워요! 텃밭을 골라 <strong>30자 이상</strong>의 소중한 경험 꽃을 심어보세요! 🌷`;
+        currentUser = {
+          id: "ku_" + email,
+          email,
+          major: fixedProfile.major,
+          nickname: fixedProfile.nickname,
+          verified: true
+        };
+
+        saveState();
+        closeModal("loginModal");
+        renderAuthArea();
+        playSound("bloom");
+        showToast(`고려대 메일 인증 완료! 환영합니다, ${currentUser.nickname}님 🌱`, "🎉");
+
+        document.getElementById("guideMessage").innerHTML =
+          `<strong>✅ ${escapeHtml(currentUser.nickname)}</strong>님(@korea.ac.kr 인증완료) 반가워요! 텃밭을 골라 <strong>30자 이상</strong>의 소중한 경험 꽃을 심어보세요! 🌷`;
+      } catch (err) {
+        showAuthStep2Message("인증 상태 확인 중 오류가 발생했습니다. 다시 시도해 주세요.");
+        playSound("pop");
+      }
     }
 
-    function handleLogout() {
+    async function handleLogout() {
       playSound("pop");
+      try { await signOut(auth); } catch (_) {}
       currentUser = null;
+      resetAdminModalState();
       saveState();
       renderAuthArea();
       showToast("로그아웃 되었습니다.", "👋");
     }
 
-    // ==========================================
-    // 5. 10개의 흙 텃밭 마을 지도 렌더링
-    // ==========================================
     function renderVillageGardens() {
       const grid = document.getElementById("gardensGrid");
-      const query = document.getElementById("gardenSearchInput").value.trim().toLowerCase();
+      const queryStr = document.getElementById("gardenSearchInput").value.trim().toLowerCase();
       document.getElementById("totalFlowersCount").textContent = flowers.length;
 
       const filtered = GARDENS.filter(g =>
-        g.name.toLowerCase().includes(query) ||
-        g.program.toLowerCase().includes(query) ||
-        g.desc.toLowerCase().includes(query)
+        g.name.toLowerCase().includes(queryStr) ||
+        g.program.toLowerCase().includes(queryStr) ||
+        g.desc.toLowerCase().includes(queryStr)
       );
 
       if (filtered.length === 0) {
@@ -994,6 +1285,8 @@
 
       grid.innerHTML = filtered.map(garden => {
         const gardenFlowers = flowers.filter(f => f.gardenId === garden.id);
+        const zoneCount = Math.max(1, Math.ceil(gardenFlowers.length / SLOTS_PER_ZONE));
+        const capacitySlots = zoneCount * SLOTS_PER_ZONE;
 
         let miniSoilCells = "";
         for (let idx = 0; idx < 8; idx++) {
@@ -1022,12 +1315,12 @@
                   ${garden.icon}
                 </div>
                 <div>
-                  <span class="text-xs font-bold text-[#8B1E3F]">${String(garden.id).padStart(2, '0')}번 텃밭 · ${garden.name}</span>
+                  <span class="text-xs font-bold text-[#2D6A4F]">${String(garden.id).padStart(2, '0')}번 텃밭 · ${garden.name}</span>
                   <h3 class="font-ac text-lg sm:text-xl text-[#4B331E] leading-snug">${garden.program}</h3>
                 </div>
               </div>
               <span class="bg-[#2D6A4F] text-white font-ac text-xs px-2.5 py-1 rounded-full shrink-0">
-                🌷 ${gardenFlowers.length} / ${TOTAL_SLOTS_PER_GARDEN}
+                🌷 ${gardenFlowers.length} / ${capacitySlots}
               </span>
             </div>
 
@@ -1039,7 +1332,7 @@
 
             <div class="bg-[#FFFDF7]/90 rounded-xl px-3.5 py-2.5 border-2 border-[#784B25]/45 flex items-center justify-between gap-2">
               <p class="text-xs text-[#5A3F26] truncate">${garden.desc}</p>
-              <span class="font-ac text-sm text-[#8B1E3F] shrink-0 flex items-center gap-1">
+              <span class="font-ac text-sm text-[#2D6A4F] shrink-0 flex items-center gap-1">
                 입장 <span>➡️</span>
               </span>
             </div>
@@ -1051,6 +1344,7 @@
     function goHome() {
       playSound("pop");
       currentGardenId = null;
+      currentZoneIndex = 0;
       document.getElementById("gardenDetailView").classList.add("hidden");
       document.getElementById("mobileStickyActionBar").classList.add("hidden");
       document.getElementById("villageView").classList.remove("hidden");
@@ -1061,6 +1355,7 @@
     function enterGarden(gardenId) {
       playSound("pop");
       currentGardenId = gardenId;
+      currentZoneIndex = 0;
       const garden = GARDENS.find(g => g.id === gardenId);
       if (!garden) return;
 
@@ -1077,19 +1372,41 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // ==========================================
-    // 6. 개별 텃밭 12칸(4x3) 흙 칸 렌더링 (나비·벌 없음)
-    // ==========================================
+    function getGardenZonesInfo(gardenFlowers) {
+      let maxSlot = -1;
+      gardenFlowers.forEach((f, idx) => {
+        const s = typeof f.slotIndex === "number" && f.slotIndex >= 0 ? f.slotIndex : idx;
+        if (s > maxSlot) maxSlot = s;
+      });
+      const totalZones = Math.max(1, Math.floor(maxSlot / SLOTS_PER_ZONE) + 1);
+      return { totalZones, totalSlots: totalZones * SLOTS_PER_ZONE };
+    }
+
+    function changeGardenZone(delta) {
+      if (!currentGardenId) return;
+      const gardenFlowers = flowers.filter(f => f.gardenId === currentGardenId);
+      const { totalZones } = getGardenZonesInfo(gardenFlowers);
+      const nextIdx = currentZoneIndex + delta;
+      if (nextIdx < 0 || nextIdx >= totalZones) return;
+      playSound("pop");
+      currentZoneIndex = nextIdx;
+      renderGardenFlowers();
+    }
+
     function renderGardenFlowers(newlyPlantedId = null) {
       const grid = document.getElementById("flowersPlotGrid");
       const gardenFlowers = flowers.filter(f => f.gardenId === currentGardenId);
       document.getElementById("detailGardenCount").textContent = `피어난 꽃 ${gardenFlowers.length}송이`;
 
-      const slotMap = new Array(TOTAL_SLOTS_PER_GARDEN).fill(null);
+      const { totalZones, totalSlots } = getGardenZonesInfo(gardenFlowers);
+      if (currentZoneIndex >= totalZones) currentZoneIndex = totalZones - 1;
+      if (currentZoneIndex < 0) currentZoneIndex = 0;
+
+      const slotMap = new Array(totalSlots).fill(null);
       const unslotted = [];
 
       gardenFlowers.forEach(f => {
-        if (typeof f.slotIndex === "number" && f.slotIndex >= 0 && f.slotIndex < TOTAL_SLOTS_PER_GARDEN && !slotMap[f.slotIndex]) {
+        if (typeof f.slotIndex === "number" && f.slotIndex >= 0 && f.slotIndex < totalSlots && !slotMap[f.slotIndex]) {
           slotMap[f.slotIndex] = f;
         } else {
           unslotted.push(f);
@@ -1098,13 +1415,25 @@
 
       unslotted.forEach(f => {
         const emptyIdx = slotMap.findIndex(item => item === null);
-        if (emptyIdx !== -1) slotMap[emptyIdx] = f;
+        if (emptyIdx !== -1) {
+          slotMap[emptyIdx] = f;
+        } else {
+          slotMap.push(f);
+        }
       });
 
-      const totalCells = Math.max(TOTAL_SLOTS_PER_GARDEN, gardenFlowers.length);
-      let html = "";
+      const startIdx = currentZoneIndex * SLOTS_PER_ZONE;
+      const endIdx = startIdx + SLOTS_PER_ZONE;
 
-      for (let i = 0; i < totalCells; i++) {
+      const indicator = document.getElementById("zonePageIndicator");
+      const prevBtn = document.getElementById("prevZoneBtn");
+      const nextBtn = document.getElementById("nextZoneBtn");
+      if (indicator) indicator.textContent = `${currentZoneIndex + 1} / ${totalZones} 구역 (${SLOTS_PER_ZONE}칸)`;
+      if (prevBtn) prevBtn.disabled = currentZoneIndex <= 0;
+      if (nextBtn) nextBtn.disabled = currentZoneIndex >= totalZones - 1;
+
+      let html = "";
+      for (let i = startIdx; i < endIdx; i++) {
         const flower = slotMap[i];
         if (flower) {
           const seed = SEEDS.find(s => s.id === flower.seedId) || SEEDS[0];
@@ -1146,29 +1475,35 @@
       grid.innerHTML = html;
     }
 
-    // ==========================================
-    // 7. 새 꽃 심기 (리뷰 최소 30자 검증 포함)
-    // ==========================================
+    function findFirstAvailableSlot(gardenId, preferredSlot = null) {
+      const used = new Set(
+        flowers
+          .filter(f => f.gardenId === gardenId && typeof f.slotIndex === "number" && f.slotIndex >= 0)
+          .map(f => f.slotIndex)
+      );
+      if (typeof preferredSlot === "number" && preferredSlot >= 0 && !used.has(preferredSlot)) {
+        return preferredSlot;
+      }
+      let slot = 0;
+      while (used.has(slot)) slot += 1;
+      return slot;
+    }
+
     function openPlantModal(slotIdx = null) {
       playSound("pop");
-      if (!currentUser) {
-        showToast("꽃을 심으려면 먼저 고려대 이메일(@korea.ac.kr)로 인증해 주세요!", "🐯");
+      if (!currentUser || !currentUser.verified) {
+        showToast("꽃을 심으려면 @korea.ac.kr 메일 인증을 완료해 주세요!", "🐯");
         openLoginModal();
         return;
       }
 
-      if (slotIdx === null) {
-        const gardenFlowers = flowers.filter(f => f.gardenId === currentGardenId);
-        const usedSlots = gardenFlowers.map(f => f.slotIndex);
-        let freeSlot = 0;
-        while (usedSlots.includes(freeSlot)) freeSlot++;
-        targetSlotIndex = freeSlot;
-      } else {
-        targetSlotIndex = slotIdx;
-      }
+      targetSlotIndex = findFirstAvailableSlot(currentGardenId, slotIdx);
+      const zoneNum = Math.floor(targetSlotIndex / SLOTS_PER_ZONE) + 1;
+      const slotInZone = (targetSlotIndex % SLOTS_PER_ZONE) + 1;
 
       const garden = GARDENS.find(g => g.id === currentGardenId);
-      document.getElementById("plantGardenLabel").textContent = `${garden.name} : ${garden.program} (${targetSlotIndex + 1}번 흙 칸)`;
+      document.getElementById("plantGardenLabel").textContent =
+        `${garden.name} : ${garden.program} (${zoneNum}구역 ${slotInZone}번 · 전체 ${targetSlotIndex + 1}번 흙 칸)`;
 
       formSeedId = "tulip";
       formStars = 5;
@@ -1236,15 +1571,15 @@
         submitText.textContent = "선택한 흙 칸에 꽃 심기 완료!";
       } else {
         const remain = MIN_REVIEW_LENGTH - currentLen;
-        label.className = "text-xs font-bold text-[#8B1E3F]";
-        bar.className = "h-full bg-[#8B1E3F] transition-all duration-200";
-        helper.innerHTML = `앞으로 <strong class="text-[#8B1E3F]">${remain}</strong>자 더 작성하면 꽃을 심을 수 있어요!`;
+        label.className = "text-xs font-bold text-[#9E6D11]";
+        bar.className = "h-full bg-[#D99B26] transition-all duration-200";
+        helper.innerHTML = `앞으로 <strong id="remainingCharsCount" class="text-[#9E6D11]">${remain}</strong>자 더 작성하면 꽃을 심을 수 있어요!`;
         submitBtn.disabled = true;
         submitText.textContent = `최소 30자 이상 작성해 주세요 (${remain}자 부족)`;
       }
     }
 
-    function handlePlantFlower(e) {
+    async function handlePlantFlower(e) {
       e.preventDefault();
       if (!currentUser || !currentGardenId) return;
 
@@ -1254,35 +1589,47 @@
         return;
       }
 
+      const assignedSlot = findFirstAvailableSlot(currentGardenId, targetSlotIndex);
       const today = new Date();
       const dateStr = `${today.getFullYear()}.${String(today.getMonth() + 1).padStart(2, "0")}.${String(today.getDate()).padStart(2, "0")}`;
 
       const newFlower = {
-        id: "f_" + Date.now(),
+        id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
         gardenId: currentGardenId,
-        slotIndex: targetSlotIndex,
+        slotIndex: assignedSlot,
         seedId: formSeedId,
         stars: formStars,
         authorId: currentUser.id,
+        authorEmail: currentUser.email || "",
         authorNickname: currentUser.nickname,
         authorMajor: currentUser.major,
         text,
         waters: 1,
-        date: dateStr
+        date: dateStr,
+        isSample: false
       };
 
+      if (firestoreOnline && db) {
+        try {
+          const docRef = await addDoc(collection(db, "reviews"), {
+            ...newFlower,
+            createdAt: serverTimestamp()
+          });
+          newFlower.id = docRef.id;
+        } catch (_) {}
+      }
+
+      currentZoneIndex = Math.floor(assignedSlot / SLOTS_PER_ZONE);
       flowers.push(newFlower);
       saveState();
       closeModal("plantModal");
       renderAuthArea();
       renderGardenFlowers(newFlower.id);
+      renderVillageGardens();
       playSound("bloom");
-      showToast("축하해요! 선택한 흙 칸에 경험 꽃이 피어났습니다! 🌸", "✨");
+      showToast(`축하해요! ${currentZoneIndex + 1}구역에 경험 꽃이 피어났습니다! 🌸`, "✨");
     }
 
-    // ==========================================
-    // 8. 꽃 상세 말풍선 보기 & 물 주기
-    // ==========================================
     function openFlowerDetail(flowerId) {
       playSound("pop");
       selectedFlowerId = flowerId;
@@ -1299,7 +1646,7 @@
       document.getElementById("modalWaterCount").textContent = flower.waters;
 
       const delBtn = document.getElementById("deleteFlowerBtn");
-      if (currentUser && flower.authorId === currentUser.id) {
+      if (currentUser && (flower.authorId === currentUser.id || (currentUser.email && flower.authorEmail === currentUser.email))) {
         delBtn.classList.remove("hidden");
       } else {
         delBtn.classList.add("hidden");
@@ -1308,10 +1655,10 @@
       document.getElementById("flowerDetailModal").classList.remove("hidden");
     }
 
-    function waterCurrentFlower() {
+    async function waterCurrentFlower() {
       if (!selectedFlowerId) return;
-      if (!currentUser) {
-        showToast("물 주기는 고려대 이메일 인증 로그인 후 이용할 수 있어요!", "💧");
+      if (!currentUser || !currentUser.verified) {
+        showToast("물 주기는 @korea.ac.kr 메일 인증 완료 후 이용할 수 있어요!", "💧");
         openLoginModal();
         return;
       }
@@ -1329,6 +1676,12 @@
       flower.waters += 1;
       wateredIds.push(waterKey);
       saveState();
+
+      if (firestoreOnline && db && !flower.isSample && !String(flower.id).startsWith("f_")) {
+        try {
+          await updateDoc(doc(db, "reviews", flower.id), { waters: increment(1) });
+        } catch (_) {}
+      }
 
       document.getElementById("modalWaterCount").textContent = flower.waters;
       playSound("water");
@@ -1351,8 +1704,12 @@
       }
     }
 
-    function deleteCurrentFlower() {
+    async function deleteCurrentFlower() {
       if (!selectedFlowerId || !currentUser) return;
+      const target = flowers.find(f => f.id === selectedFlowerId);
+      if (target && firestoreOnline && db && !target.isSample && !String(target.id).startsWith("f_")) {
+        try { await deleteDoc(doc(db, "reviews", target.id)); } catch (_) {}
+      }
       flowers = flowers.filter(f => f.id !== selectedFlowerId);
       saveState();
       closeModal("flowerDetailModal");
@@ -1362,19 +1719,16 @@
       showToast("내가 심은 꽃을 정리했습니다.", "🗑️");
     }
 
-    // ==========================================
-    // 9. 내가 심은 꽃 바구니 모달
-    // ==========================================
     function openMyFlowersModal() {
       playSound("pop");
-      if (!currentUser) {
-        showToast("고려대 이메일 인증 후 내가 심은 꽃을 확인할 수 있어요!", "🧺");
+      if (!currentUser || !currentUser.verified) {
+        showToast("고려대 메일 인증 후 내가 심은 꽃을 확인할 수 있어요!", "🧺");
         openLoginModal();
         return;
       }
 
       const list = document.getElementById("myFlowersList");
-      const myFlowers = flowers.filter(f => f.authorId === currentUser.id);
+      const myFlowers = flowers.filter(f => f.authorId === currentUser.id || (currentUser.email && f.authorEmail === currentUser.email));
 
       if (myFlowers.length === 0) {
         list.innerHTML = `
@@ -1391,7 +1745,7 @@
           return `
             <div onclick="closeModal('myFlowersModal'); enterGarden(${garden.id});" class="bg-[#F9F3E6] hover:bg-[#F2E7D0] border-2 border-[#E3D3B3] rounded-2xl p-3.5 cursor-pointer transition-colors">
               <div class="flex items-center justify-between mb-1.5">
-                <span class="text-xs font-bold text-[#8B1E3F]">${garden.icon} ${garden.name} (${garden.program})</span>
+                <span class="text-xs font-bold text-[#2D6A4F]">${garden.icon} ${garden.name} (${garden.program})</span>
                 <span class="text-xs bg-white px-2 py-0.5 rounded-full border border-[#D7C4A2]">💧 ${f.waters}</span>
               </div>
               <div class="flex items-start gap-2.5">
@@ -1409,11 +1763,111 @@
       document.getElementById("myFlowersModal").classList.remove("hidden");
     }
 
-    // ==========================================
-    // 10. 유틸리티
-    // ==========================================
+    function resetAdminModalState() {
+      adminUnlocked = false;
+      document.getElementById("adminPinErr").classList.add("hidden");
+      document.getElementById("adminAuthView").classList.remove("hidden");
+      document.getElementById("adminPanelContent").classList.add("hidden");
+    }
+
+    function openAdminModal() {
+      if (!isCurrentUserAdmin()) {
+        updateAdminNavVisibility();
+        showToast("등록된 관리자 계정으로 로그인해 주세요.", "🛡️");
+        return;
+      }
+      playSound("pop");
+      resetAdminModalState();
+      document.getElementById("adminModal").classList.remove("hidden");
+      unlockAdminPanel();
+    }
+
+    function unlockAdminPanel() {
+      const now = Date.now();
+      const errEl = document.getElementById("adminPinErr");
+
+      if (adminLockedUntil > now) {
+        const remainSec = Math.ceil((adminLockedUntil - now) / 1000);
+        errEl.textContent = `⚠️ 인증 시도 횟수를 초과했습니다. ${remainSec}초 후에 다시 시도해 주세요.`;
+        errEl.classList.remove("hidden");
+        playSound("pop");
+        return;
+      }
+
+      if (!isCurrentUserAdmin()) {
+        adminFailedAttempts += 1;
+        if (adminFailedAttempts >= MAX_ADMIN_ATTEMPTS) {
+          adminLockedUntil = now + ADMIN_LOCK_MS;
+          adminFailedAttempts = 0;
+          errEl.textContent = "⚠️ 관리자 권한 확인에 5회 실패하여 5분간 접근이 제한됩니다.";
+        } else {
+          errEl.textContent = `⚠️ 등록된 관리자 계정(@korea.ac.kr)으로 로그인해야 합니다. (${adminFailedAttempts}/${MAX_ADMIN_ATTEMPTS}회)`;
+        }
+        errEl.classList.remove("hidden");
+        playSound("pop");
+        return;
+      }
+
+      adminFailedAttempts = 0;
+      adminLockedUntil = 0;
+      adminUnlocked = true;
+      errEl.classList.add("hidden");
+      document.getElementById("adminAuthView").classList.add("hidden");
+      document.getElementById("adminPanelContent").classList.remove("hidden");
+      renderAdminPanel();
+    }
+
+    function renderAdminPanel() {
+      if (!adminUnlocked || !isCurrentUserAdmin()) {
+        resetAdminModalState();
+        return;
+      }
+
+      document.getElementById("adminTotalFlowers").textContent = flowers.length;
+      const totalWaters = flowers.reduce((sum, f) => sum + (f.waters || 0), 0);
+      document.getElementById("adminTotalWaters").textContent = totalWaters;
+
+      const listEl = document.getElementById("adminFlowersList");
+      listEl.innerHTML = flowers.map(f => {
+        const garden = GARDENS.find(g => g.id === f.gardenId) || GARDENS[0];
+        const seed = SEEDS.find(s => s.id === f.seedId) || SEEDS[0];
+        return `
+          <div class="bg-[#F9F3E6] border border-[#E3D3B3] rounded-xl p-3 flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-[#2D6A4F]">${seed.emoji} ${garden.program} · ${escapeHtml(f.authorNickname)} (💧 ${f.waters || 0})</div>
+              <p class="text-xs sm:text-sm text-[#4B331E] mt-1 break-words">${escapeHtml(f.text)}</p>
+            </div>
+            <button onclick="adminDeleteFlower('${f.id}')" class="ac-btn ac-btn-cream px-3 py-1.5 text-xs shrink-0">삭제</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function adminDeleteFlower(flowerId) {
+      if (!adminUnlocked || !isCurrentUserAdmin()) {
+        showToast("관리자 권한이 확인되지 않았습니다.", "🛡️");
+        resetAdminModalState();
+        return;
+      }
+
+      const target = flowers.find(f => f.id === flowerId);
+      if (target && firestoreOnline && db && !target.isSample && !String(target.id).startsWith("f_")) {
+        try { await deleteDoc(doc(db, "reviews", target.id)); } catch (_) {}
+      }
+      flowers = flowers.filter(f => f.id !== flowerId);
+      saveState();
+      renderAdminPanel();
+      renderAuthArea();
+      renderVillageGardens();
+      if (currentGardenId) renderGardenFlowers();
+      showToast("관리자 권한으로 후기를 삭제했습니다.", "🛡️");
+    }
+
     function closeModal(modalId) {
       playSound("pop");
+      if (modalId === "adminModal") {
+        resetAdminModalState();
+      }
       document.getElementById(modalId).classList.add("hidden");
     }
 
@@ -1431,10 +1885,13 @@
     }
 
     function resetDemoData() {
-      localStorage.removeItem("ssc_kugarden_flowers_v2");
-      localStorage.removeItem("ssc_kugarden_watered_v2");
+      try {
+        localStorage.removeItem("ssc_kugarden_flowers_v2");
+        localStorage.removeItem("ssc_kugarden_watered_v2");
+      } catch (_) {}
       flowers = [...INITIAL_FLOWERS];
       wateredIds = [];
+      currentZoneIndex = 0;
       saveState();
       renderAuthArea();
       if (currentGardenId) {
@@ -1448,11 +1905,122 @@
 
     function escapeHtml(str) {
       const div = document.createElement("div");
-      div.textContent = str;
+      div.textContent = str || "";
       return div.innerHTML;
     }
 
+    window.goHome = goHome;
+    window.enterGarden = enterGarden;
+    window.changeGardenZone = changeGardenZone;
+    window.toggleSound = toggleSound;
+    window.openLoginModal = openLoginModal;
+    window.openExistingLoginView = openExistingLoginView;
+    window.sendVerificationCode = sendVerificationCode;
+    window.loginExistingKuAccount = loginExistingKuAccount;
+    window.resendVerificationEmail = resendVerificationEmail;
+    window.backToStep1 = backToStep1;
+    window.completeVerification = completeVerification;
+    window.handleLogout = handleLogout;
+    window.renderVillageGardens = renderVillageGardens;
+    window.openPlantModal = openPlantModal;
+    window.selectSeed = selectSeed;
+    window.selectStars = selectStars;
+    window.updateReviewCharCount = updateReviewCharCount;
+    window.handlePlantFlower = handlePlantFlower;
+    window.openFlowerDetail = openFlowerDetail;
+    window.waterCurrentFlower = waterCurrentFlower;
+    window.deleteCurrentFlower = deleteCurrentFlower;
+    window.openMyFlowersModal = openMyFlowersModal;
+    window.openAdminModal = openAdminModal;
+    window.unlockAdminPanel = unlockAdminPanel;
+    window.adminDeleteFlower = adminDeleteFlower;
+    window.closeModal = closeModal;
+    window.resetDemoData = resetDemoData;
+
+    if (auth) {
+      onAuthStateChanged(auth, async (fbUser) => {
+        if (fbUser && fbUser.email && fbUser.email.endsWith("@korea.ac.kr")) {
+          const normalizedEmail = fbUser.email.toLowerCase();
+          const skipEmailVerify = NO_EMAIL_VERIFY_ADMIN_EMAILS.includes(normalizedEmail);
+          try { await fbUser.reload(); } catch (_) {}
+          if (fbUser.emailVerified === true || skipEmailVerify) {
+            currentUser = {
+              id: "ku_" + normalizedEmail,
+              email: normalizedEmail,
+              major: currentUser?.major || "고려대학교 학우",
+              nickname: currentUser?.nickname || normalizedEmail.split("@")[0],
+              verified: true,
+              isAdminBypass: skipEmailVerify
+            };
+            saveState();
+            renderAuthArea();
+            return;
+          }
+        }
+        updateAdminNavVisibility();
+      });
+    }
+
+    if (db) {
+      try {
+        onSnapshot(collection(db, "admins"), (snap) => {
+          const fromDb = snap.docs
+            .map(d => (d.data()?.email || "").trim().toLowerCase())
+            .filter(Boolean);
+          registeredAdminEmails = [...new Set([...DEFAULT_ADMIN_EMAILS, ...fromDb])];
+          updateAdminNavVisibility();
+        }, () => {
+          registeredAdminEmails = [...DEFAULT_ADMIN_EMAILS];
+          updateAdminNavVisibility();
+        });
+      } catch (_) {
+        registeredAdminEmails = [...DEFAULT_ADMIN_EMAILS];
+      }
+
+      try {
+        const q = query(collection(db, "reviews"), orderBy("createdAt", "desc"));
+        onSnapshot(q, (snap) => {
+          firestoreOnline = true;
+          updateSyncBadge();
+          const cloudList = snap.docs.map(d => {
+            const data = d.data();
+            return {
+              id: d.id,
+              gardenId: data.gardenId || 1,
+              slotIndex: typeof data.slotIndex === "number" ? data.slotIndex : 0,
+              seedId: data.seedId || "tulip",
+              stars: data.stars || 5,
+              authorId: data.authorId || "",
+              authorEmail: data.authorEmail || "",
+              authorNickname: data.authorNickname || "고려대 학우",
+              authorMajor: data.authorMajor || "고려대학교",
+              text: data.text || "",
+              waters: data.waters || 0,
+              date: data.date || "2026.12.11",
+              isSample: false
+            };
+          });
+          if (cloudList.length > 0) {
+            const mergedIds = new Set(cloudList.map(x => x.id));
+            const keepSamples = INITIAL_FLOWERS.filter(s => !mergedIds.has(s.id));
+            flowers = [...cloudList, ...keepSamples];
+            saveState();
+            renderAuthArea();
+            renderVillageGardens();
+            if (currentGardenId) renderGardenFlowers();
+          }
+        }, () => {
+          firestoreOnline = false;
+          updateSyncBadge();
+        });
+      } catch (_) {
+        firestoreOnline = false;
+        updateSyncBadge();
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      updateSyncBadge();
       renderAuthArea();
       renderVillageGardens();
     });
